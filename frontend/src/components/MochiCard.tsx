@@ -64,7 +64,7 @@ export function MochiCard({
           label="Tap star sticker"
           onActivate={() => onStickerClick('Sparkle saved for you!')}
         />
-        <h2 className="font-script m-0 font-normal text-[28px] leading-[1.2] text-[#141414]">
+        <h2 className="font-script m-0 font-normal text-[28px] leading-[1.48] pb-0.5 text-[#141414]">
           Mochi
         </h2>
         <button

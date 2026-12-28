@@ -393,7 +393,7 @@ export function VisionBoardPage() {
             className="order-3 flex flex-col sm:flex-row lg:flex-col gap-5 w-full"
           >
             {/* Panel 1 — Next Dream */}
-            <BracketPanel cornerColor={VB.cherry} className="bg-[#fffafc]/70 flex-1">
+            <BracketPanel cornerColor={VB.cherry} className="glass-vision-panel flex-1">
               <div className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: '#5c7894' }}>
                 Next dream
               </div>
@@ -434,7 +434,7 @@ export function VisionBoardPage() {
             </BracketPanel>
 
             {/* Panel 2 — Board Stats (Oswald Condensed Numbers) */}
-            <BracketPanel cornerColor={VB.cherry} className="bg-[#fffafc]/70 flex-1">
+            <BracketPanel cornerColor={VB.cherry} className="glass-vision-panel flex-1">
               <div className="text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: '#5c7894' }}>
                 Board stats
               </div>

@@ -63,28 +63,28 @@ const ROOM_ROWS: { num: string; title: string; desc: string; tab: NavTab; accent
   {
     num: '01',
     title: 'Health & hygiene',
-    desc: 'Night skincare, evening care, haircare nutrition, wellness journal & cycle tracker.',
+    desc: 'Night skincare, haircare notes, reading tracker, and cycle log.',
     tab: 'Health & hygiene',
     accent: '#F5B8DA',
   },
   {
     num: '02',
     title: 'Study & roadmap',
-    desc: 'Focus timer, 7 learning tracks, AI Radar & daily study goals in one studio.',
+    desc: 'Focus timer, 7 learning tracks, notes, projects, and daily study plan.',
     tab: 'Study',
     accent: '#B6CBEA',
   },
   {
     num: '03',
     title: 'Internship hub',
-    desc: 'Applications, notes & career prep milestones connected to your roadmap.',
+    desc: 'Track applications, prep checklists, and weekly career goals.',
     tab: 'Internship',
     accent: '#9BAE64',
   },
   {
     num: '04',
     title: 'Vision board',
-    desc: 'Your dreamy pastel scrapbook for goals, places & affirmations.',
+    desc: 'Pin photos, goals, and target dates on a pastel scrapbook board.',
     tab: 'Vision board',
     accent: '#F5D867',
   },
@@ -167,13 +167,13 @@ export function EditorialHome({
 
   return (
     <div className="w-full flex flex-col gap-3 pb-[100px] font-soft">
-      {/* ===== 1. FULL-BLEED PASTEL EDITORIAL HERO ===== */}
+      {/* ===== 1. FULL-BLEED PASTEL EDITORIAL HERO (translucent veil so gingham & bokeh peek through) ===== */}
       <section
-        className="relative isolate overflow-hidden rounded-[2rem] min-h-[calc(100svh-2.5rem)] flex flex-col border border-[#E7B6D0]/70"
+        className="relative isolate overflow-hidden rounded-[2rem] min-h-[calc(100svh-2.5rem)] flex flex-col border border-white/65"
         style={{
           background:
-            'linear-gradient(155deg, #FCEAF3 0%, #FBF5E6 46%, #F5DCEB 100%)',
-          boxShadow: '0 10px 30px rgba(138, 43, 99, 0.08)',
+            'linear-gradient(155deg, rgba(252, 234, 243, 0.36) 0%, rgba(251, 245, 230, 0.24) 48%, rgba(245, 220, 235, 0.34) 100%)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.75), 0 12px 32px rgba(138, 43, 99, 0.06)',
         }}
       >
         {/* Subtle decorative pastel atmosphere orbs & delicate geometric arc inside hero */}
@@ -232,7 +232,7 @@ export function EditorialHome({
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/80 hover:bg-[#141414] hover:text-white border border-[#E6B8D0] px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#5B2140] transition-colors cursor-pointer whitespace-nowrap"
+              className="glass-pill hidden sm:inline-flex items-center gap-2 rounded-full bg-white/70 hover:bg-[#141414] hover:text-white border border-white/80 px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#5B2140] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span
                 aria-hidden="true"
@@ -251,7 +251,7 @@ export function EditorialHome({
             <button
               type="button"
               onClick={() => onSelectTab('Health & hygiene')}
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white/80 hover:bg-[#141414] hover:text-white border border-[#E6B8D0] px-4 py-2 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#5B2140] transition-colors cursor-pointer whitespace-nowrap"
+              className="glass-pill hidden md:inline-flex items-center gap-1.5 rounded-full bg-white/70 hover:bg-[#141414] hover:text-white border border-white/80 px-4 py-2 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#5B2140] transition-colors cursor-pointer whitespace-nowrap"
             >
               Health &amp; hygiene
             </button>
@@ -275,13 +275,13 @@ export function EditorialHome({
               initial={{ opacity: 0, y: 12 }}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               transition={{ delay: 0.02, duration: 0.55, ease: EXPO_EASE }}
-              className="inline-flex items-center gap-2 rounded-full bg-white/75 border border-[#E7BDD3] px-3.5 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#6B2B4E]"
+              className="glass-pill inline-flex items-center gap-2 rounded-full bg-white/65 border border-white/80 px-3.5 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#6B2B4E]"
             >
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#E07AB5]" />
               {todayISTLabel} · IST
             </motion.span>
 
-            <h1 className="font-serif-editorial m-0 uppercase font-bold leading-[0.87] tracking-[-0.025em] text-[#22141B] text-[clamp(3.3rem,8.4vw,7.4rem)]">
+            <h1 className="font-serif-editorial m-0 uppercase font-bold leading-[1.0] tracking-[-0.02em] text-[#22141B] text-[clamp(3.3rem,8.2vw,7.2rem)]">
               <ClipLine text={heroCopy.lines[0]} ready={ready} delay={0.06} duration={0.95} />
               <ClipLine text={heroCopy.lines[1]} ready={ready} delay={0.18} duration={1.0} />
             </h1>
@@ -292,7 +292,7 @@ export function EditorialHome({
               transition={{ delay: 0.34, duration: 0.6, ease: EXPO_EASE }}
               className="m-0 max-w-[44ch] text-[15.5px] sm:text-[16.5px] font-normal leading-[1.58] text-[#4E3542]"
             >
-              Your quiet pastel workspace for daily habits, gentle self-care, deep study sessions, and steady internship momentum.
+              Track daily habits, water, study sessions, and internship applications in one place.
             </motion.p>
 
             <motion.div
@@ -306,15 +306,15 @@ export function EditorialHome({
                 onClick={() => document.getElementById('home-today')?.scrollIntoView({ behavior: 'smooth' })}
                 className="group inline-flex items-center gap-2 rounded-full bg-[#141414] hover:bg-[#8A2B63] text-[#FFFDF8] border-0 px-6 py-3 text-[12.5px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer shadow-[0_8px_20px_rgba(20,20,20,0.14)]"
               >
-                <span>Start today</span>
+                <span>Go to checklist</span>
                 <MotionArrow size={15} className="rotate-90" />
               </button>
               <button
                 type="button"
                 onClick={onOpenFocus}
-                className="group inline-flex items-center gap-2 rounded-full bg-white/85 hover:bg-[#FCEAF3] text-[#5B2140] border border-[#E4B4CD] px-5 py-3 text-[12.5px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                className="glass-pill group inline-flex items-center gap-2 rounded-full bg-white/72 hover:bg-[#FCEAF3] text-[#5B2140] border border-white/85 px-5 py-3 text-[12.5px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
               >
-                <span>Focus room</span>
+                <span>Open timer</span>
                 <MotionArrow size={15} />
               </button>
             </motion.div>
@@ -326,7 +326,7 @@ export function EditorialHome({
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ delay: 0.36, duration: 0.68, ease: EXPO_EASE }}
             aria-label="Today at a glance"
-            className="w-full max-w-[560px] lg:ml-auto rounded-[2rem] bg-[#FFFDF8]/78 border border-[#E7BDD3] p-5 sm:p-6 shadow-[0_14px_38px_rgba(138,43,99,0.09)] flex flex-col gap-5"
+            className="glass-surface glass-cream w-full max-w-[560px] lg:ml-auto rounded-[2rem] p-5 sm:p-6 flex flex-col gap-5"
           >
             {/* Panel header + gentle overall completion bar */}
             <div className="space-y-2.5">
@@ -352,8 +352,7 @@ export function EditorialHome({
               <button
                 type="button"
                 onClick={() => document.getElementById('home-checklist')?.scrollIntoView({ behavior: 'smooth' })}
-                className="room-card group rounded-[1.25rem] border border-[#ECC3D9] p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
-                style={{ background: 'linear-gradient(155deg, #FEF2F8 0%, #FCE2F0 100%)' }}
+                className="room-card glass-pink group rounded-[1.25rem] border border-white/75 p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7D3A5D]">
@@ -374,8 +373,7 @@ export function EditorialHome({
               <button
                 type="button"
                 onClick={() => document.getElementById('home-today')?.scrollIntoView({ behavior: 'smooth' })}
-                className="room-card group rounded-[1.25rem] border border-[#ECD68F] p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
-                style={{ background: 'linear-gradient(155deg, #FFFBEF 0%, #FDF0B8 100%)' }}
+                className="room-card glass-butter group rounded-[1.25rem] border border-white/75 p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6E5419]">
@@ -396,8 +394,7 @@ export function EditorialHome({
               <button
                 type="button"
                 onClick={onOpenFocus}
-                className="room-card group rounded-[1.25rem] border border-[#BFD3EE] p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
-                style={{ background: 'linear-gradient(155deg, #F1F6FD 0%, #DBE8F8 100%)' }}
+                className="room-card glass-sky group rounded-[1.25rem] border border-white/75 p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#284E7D]">
@@ -418,8 +415,7 @@ export function EditorialHome({
               <button
                 type="button"
                 onClick={onOpenShop}
-                className="room-card group rounded-[1.25rem] border border-[#C6D5AE] p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
-                style={{ background: 'linear-gradient(155deg, #F4F8EC 0%, #E1ECD0 100%)' }}
+                className="room-card glass-sage group rounded-[1.25rem] border border-white/75 p-4 text-left flex flex-col justify-between gap-2.5 cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#435B27]">
@@ -431,8 +427,8 @@ export function EditorialHome({
                   <span className="font-pixel text-[30px] sm:text-[34px] font-bold leading-none text-[#243314] tabular-nums">
                     {coins}
                   </span>
-                  <span className="block mt-1 text-[12px] text-[#4D6333]">
-                    Visit Mochi Shelf
+                  <span className="block mt-1 text-[12px] text-[#3B4E24]">
+                    Open Mochi shelf
                   </span>
                 </div>
               </button>
@@ -473,7 +469,7 @@ export function EditorialHome({
 
         {/* Bottom Hero Row: Stacked Tagline + Auto-Cycling Pastel Cards */}
         <div className="px-5 sm:px-9 pb-7 sm:pb-9 pt-5 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <p className="font-serif-editorial m-0 text-[clamp(1.9rem,3.6vw,3rem)] font-bold uppercase leading-[0.96] tracking-[-0.015em] text-[#6B2B4E]">
+          <p className="font-serif-editorial m-0 text-[clamp(1.9rem,3.6vw,3rem)] font-bold uppercase leading-[1.06] tracking-[-0.015em] text-[#6B2B4E]">
             <ClipLine text={heroCopy.tagline[0]} ready={ready} delay={0.32} duration={0.85} />
             <ClipLine text={heroCopy.tagline[1]} ready={ready} delay={0.44} duration={0.85} />
           </p>
@@ -486,7 +482,7 @@ export function EditorialHome({
               transition={{ delay: 0.56, duration: 0.55, ease: EXPO_EASE }}
               className="w-full sm:w-[258px] flex flex-col gap-2.5"
             >
-              <div className="rounded-[1.5rem] bg-[#FFFDF8]/88 border border-[#E7BDD3] p-3.5 shadow-[0_8px_24px_rgba(138,43,99,0.08)] min-h-[88px] flex items-center gap-3">
+              <div className="glass-surface glass-cream rounded-[1.5rem] p-3.5 min-h-[88px] flex items-center gap-3">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={slideIdx}
@@ -569,35 +565,35 @@ export function EditorialHome({
         </div>
       </section>
 
-      {/* ===== 2. EDITORIAL MOCHI & TONIGHT SPOTLIGHT (Ghost Words Band) ===== */}
+      {/* ===== 2. EDITORIAL MOCHI & TONIGHT SPOTLIGHT (open over gingham!) ===== */}
       <motion.section
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.55, ease: EXPO_EASE }}
-        className="relative isolate overflow-hidden rounded-[2rem] bg-[#FFFDF8] border border-[#EAD9E2] px-5 sm:px-9 py-10 sm:py-12"
+        className="relative isolate rounded-[2rem] bg-white/18 border border-white/65 px-5 sm:px-9 py-10 sm:py-12"
       >
         {/* Top badges row */}
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="w-[116px] h-[116px] rounded-full bg-[#FBF5E6] border border-[#E7D8BE] flex flex-col items-center justify-center text-center shrink-0">
+          <div className="room-card glass-cream w-[116px] h-[116px] rounded-full flex flex-col items-center justify-center text-center shrink-0">
             <span className="font-pixel text-[26px] font-bold text-[#141414] leading-none tabular-nums">
               {completionPct}%
             </span>
-            <span className="mt-1 text-[10.5px] font-bold text-[#6E5648] leading-tight max-w-[80px]">
-              Today’s gentle pace
+            <span className="mt-1 text-[10.5px] font-bold text-[#5A4438] leading-tight max-w-[84px]">
+              Completed today
             </span>
           </div>
 
-          <article className="max-w-[420px] rounded-[1.5rem] bg-[#FBF5E6] border border-[#EBDAC3] p-4 sm:p-5 flex items-start gap-3.5">
-            <span className="rounded-[12px] bg-[#FFFDF8] border border-[#E5D3BA] px-3 py-1.5 font-pixel text-[18px] text-[#8A2B63] shrink-0">
+          <article className="room-card glass-cream max-w-[420px] rounded-[1.5rem] p-4 sm:p-5 flex items-start gap-3.5">
+            <span className="rounded-[12px] bg-white/75 border border-white/85 px-3 py-1.5 font-pixel text-[18px] text-[#8A2B63] shrink-0">
               #01
             </span>
             <div>
               <h2 className="font-serif-editorial m-0 text-[22px] font-bold text-[#22151C] leading-tight">
-                Your cozy command room
+                Daily check-in
               </h2>
-              <p className="m-0 mt-1 text-[13px] text-[#66505A] leading-relaxed">
-                Small daily habits, gentle self-care, focus sessions, and Mochi cheering beside you.
+              <p className="m-0 mt-1 text-[13px] text-[#4E3A44] leading-relaxed">
+                Check habits, evening reminders, and Mochi’s mood in one spot.
               </p>
             </div>
           </article>
@@ -608,11 +604,11 @@ export function EditorialHome({
           aria-hidden="true"
           className="pointer-events-none select-none hidden md:flex flex-col gap-2 my-6 opacity-90"
         >
-          <div className="flex justify-between font-serif-editorial uppercase font-bold text-[clamp(3.6rem,7.2vw,6.4rem)] leading-[0.88] tracking-[-0.02em]">
+          <div className="flex justify-between font-serif-editorial uppercase font-bold text-[clamp(3.6rem,7.2vw,6.4rem)] leading-[1.02] tracking-[-0.02em]">
             <span className="text-[#EDE0E6]">Calm</span>
             <span className="text-[#EDE0E6]">Daily</span>
           </div>
-          <div className="flex justify-between font-serif-editorial uppercase font-bold text-[clamp(3.6rem,7.2vw,6.4rem)] leading-[0.88] tracking-[-0.02em]">
+          <div className="flex justify-between font-serif-editorial uppercase font-bold text-[clamp(3.6rem,7.2vw,6.4rem)] leading-[1.02] tracking-[-0.02em]">
             <span className="text-[#23151C]">Mochi</span>
             <span className="text-[#EDE0E6]">Ritual</span>
           </div>
@@ -629,18 +625,18 @@ export function EditorialHome({
         </div>
       </motion.section>
 
-      {/* ===== 3. TODAY'S RHYTHM BENTO (Streak, Graph, Timer, Water) ===== */}
+      {/* ===== 3. TODAY'S RHYTHM BENTO (open directly over gingham so every glass card refracts!) ===== */}
       <motion.section
         id="home-today"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={VIEWPORT_ONCE}
         transition={{ duration: 0.58, ease: EXPO_EASE }}
-        className="rounded-[2rem] bg-[#FBF5E6]/92 border border-[#EADBC8] px-5 sm:px-9 py-10 sm:py-12 space-y-6"
+        className="rounded-[2rem] bg-transparent border border-white/55 px-5 sm:px-9 py-10 sm:py-12 space-y-6"
       >
         <div className="space-y-2">
           <Eyebrow label="Today’s rhythm" />
-          <h2 className="font-serif-editorial m-0 text-[36px] sm:text-[48px] font-bold leading-[0.96] tracking-[-0.02em] text-[#22151C]">
+          <h2 className="font-serif-editorial m-0 text-[36px] sm:text-[48px] font-bold leading-[1.12] tracking-[-0.015em] text-[#22151C]">
             <WordReveal text="Small steps, real progress" inView stagger={0.05} />
           </h2>
         </div>
@@ -656,31 +652,31 @@ export function EditorialHome({
         </div>
       </motion.section>
 
-      {/* ===== 4. TODAY'S LITTLE THINGS ===== */}
+      {/* ===== 4. TODAY'S LITTLE THINGS (open over gingham!) ===== */}
       <motion.section
         id="home-checklist"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.55, ease: EXPO_EASE }}
-        className="rounded-[2rem] bg-[#FFFDF8] border border-[#EBD2E0] px-5 sm:px-9 py-10 sm:py-12 space-y-5"
+        className="rounded-[2rem] bg-transparent border border-white/55 px-5 sm:px-9 py-10 sm:py-12 space-y-5"
       >
         <Eyebrow label="Daily checklist" />
         {checklist}
       </motion.section>
 
-      {/* ===== 5. INTERNSHIP ROADMAP + NUMBERED ROOM LIST ===== */}
+      {/* ===== 5. INTERNSHIP ROADMAP + NUMBERED ROOM LIST (open over soft sage tint!) ===== */}
       <motion.section
         id="home-roadmap"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={VIEWPORT_ONCE}
         transition={{ duration: 0.58, ease: EXPO_EASE }}
-        className="rounded-[2rem] bg-[#F4F7EE] border border-[#C9D7B2] px-5 sm:px-9 py-10 sm:py-12 space-y-7"
+        className="rounded-[2rem] bg-[#E8F0DC]/28 border border-white/60 px-5 sm:px-9 py-10 sm:py-12 space-y-7"
       >
         <div className="space-y-2">
           <Eyebrow label="Career & rooms" />
-          <h2 className="font-serif-editorial m-0 text-[36px] sm:text-[48px] font-bold leading-[0.96] tracking-[-0.02em] text-[#253316]">
+          <h2 className="font-serif-editorial m-0 text-[36px] sm:text-[48px] font-bold leading-[1.12] tracking-[-0.015em] text-[#253316]">
             <WordReveal text="Built for your journey" inView stagger={0.05} />
           </h2>
         </div>
@@ -733,9 +729,9 @@ export function EditorialHome({
         className="rounded-[2rem] bg-[#141414] text-[#FFFDF8] px-5 sm:px-9 py-12 sm:py-16 space-y-8"
       >
         <div className="space-y-2">
-          <Eyebrow label="By the numbers" light />
-          <h2 className="font-serif-editorial m-0 text-[36px] sm:text-[48px] font-bold leading-[0.96] tracking-[-0.02em]">
-            <WordReveal text="A room that keeps score" inView stagger={0.045} />
+          <Eyebrow label="Summary" light />
+          <h2 className="font-serif-editorial m-0 text-[36px] sm:text-[48px] font-bold leading-[1.12] tracking-[-0.015em]">
+            <WordReveal text="Today at a glance" inView stagger={0.045} />
           </h2>
         </div>
 
@@ -763,9 +759,9 @@ export function EditorialHome({
       <footer className="rounded-[2rem] bg-[#141414] text-[#FFFDF8] px-5 sm:px-9 py-12 sm:py-14 space-y-10">
         <div className="border-b border-white/15 pb-9 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div className="space-y-2">
-            <Eyebrow label="Keep glowing" light />
-            <p className="font-serif-editorial m-0 text-[40px] sm:text-[54px] font-bold leading-[0.94] tracking-[-0.02em]">
-              Ready for tomorrow?
+            <Eyebrow label="Quick links" light />
+            <p className="font-serif-editorial m-0 text-[40px] sm:text-[54px] font-bold leading-[1.1] tracking-[-0.015em]">
+              Where to next?
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -774,20 +770,20 @@ export function EditorialHome({
               onClick={() => onSelectTab('Health & hygiene')}
               className="rounded-full bg-[#F5B8DA] hover:bg-[#F5D867] text-[#141414] border-0 px-6 py-3 text-[13px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors"
             >
-              Self-care room →
+              Open health
             </button>
             <button
               type="button"
               onClick={onOpenShop}
               className="rounded-full bg-white/12 hover:bg-white/22 text-white border border-white/20 px-6 py-3 text-[13px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors"
             >
-              Mochi Shelf
+              Open Mochi shelf
             </button>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 text-[13px] text-white/60">
-          <span>© 2026 Ananya’s Room · built for calm everyday progress.</span>
+          <span>© 2026 Ananya’s Room · personal habits, study, and internship tracker.</span>
           <div className="flex flex-wrap gap-5">
             {(['Home', 'Health & hygiene', 'Study', 'Internship', 'Vision board'] as const).map((t) => (
               <button

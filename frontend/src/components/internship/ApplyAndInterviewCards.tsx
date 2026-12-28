@@ -150,8 +150,7 @@ export function ApplyAndInterviewCards() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="room-card rounded-[26px] bg-white border-[1.5px] border-[#ECE0E6] p-5 sm:p-6 space-y-3.5 font-soft"
-        style={{ boxShadow: '0 8px 26px rgba(138, 43, 99, 0.05)' }}
+        className="room-card glass-white rounded-[26px] border border-white/78 p-5 sm:p-6 space-y-3.5 font-soft"
       >
         <div className="flex items-center justify-between gap-3">
           <h2 className="m-0 text-[22px] sm:text-[24px] font-bold tracking-[-0.015em] text-[#141414] leading-tight">

@@ -38,11 +38,7 @@ export function WeeklyCareerGoalsSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-      className="room-card rounded-[26px] border-[1.5px] border-[#E8C5D8] p-5 sm:p-6 space-y-4 font-soft"
-      style={{
-        background: 'linear-gradient(155deg, #FEF4F9 0%, #FFFDF8 60%, #FFF8EA 100%)',
-        boxShadow: '0 8px 24px rgba(138, 43, 99, 0.05)',
-      }}
+      className="room-card glass-pink rounded-[26px] border border-white/78 p-5 sm:p-6 space-y-4 font-soft"
       aria-label="This week's career goals"
     >
       <div className="flex flex-wrap items-end justify-between gap-2">

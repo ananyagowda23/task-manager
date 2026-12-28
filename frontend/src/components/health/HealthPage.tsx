@@ -13,10 +13,10 @@ import { SelfCareCalendar } from './SelfCareCalendar';
 import { WellnessJournalCard } from './WellnessJournalCard';
 
 const SELF_CARE_NOTES = [
-  'slow rituals, soft days',
-  'gentle care, steady calm',
-  'rest well, glow quietly',
-  'small kindnesses for yourself',
+  'skincare, haircare, reading, and water',
+  'night routine saved in IST',
+  'check off rituals as you finish them',
+  'consistent days build your streak',
 ] as const;
 
 const AMBIENT_MOTES = [
@@ -175,7 +175,7 @@ export function HealthPage({ water, onSetWater }: HealthPageProps) {
       {/* Clean Spacious Header with Shimmering Animated Typography */}
       <header className="relative z-10 space-y-2 pb-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-          <h1 className="font-serif-editorial font-bold text-[42px] sm:text-[52px] m-0 leading-[1.04] tracking-[-0.025em]">
+          <h1 className="font-serif-editorial font-bold text-[42px] sm:text-[52px] m-0 leading-[1.16] tracking-[-0.015em]">
             <WordReveal
               text="Gentle care, Ananya"
               wordClassName="health-title-shimmer"
@@ -187,7 +187,7 @@ export function HealthPage({ water, onSetWater }: HealthPageProps) {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="rounded-[99px] bg-[#FFFDF8]/95 border-[1.6px] border-[#E7B5D0] px-3.5 py-1.5 font-soft text-[13.5px] font-bold text-[#6F2B50] whitespace-nowrap shadow-xs"
+            className="glass-pill rounded-[99px] bg-white/60 border border-white/85 px-3.5 py-1.5 font-soft text-[13.5px] font-bold text-[#6F2B50] whitespace-nowrap"
           >
             {formatLongDateIST(health.todayIST)} · IST
           </motion.span>
@@ -198,7 +198,7 @@ export function HealthPage({ water, onSetWater }: HealthPageProps) {
             {health.summary.done} of {health.summary.total} rituals done today{' '}
             <span className="font-pixel text-[17px] text-[#8A2B63] tabular-nums">· {health.summary.pct}%</span>
           </p>
-          <div className="min-h-[24px] overflow-hidden">
+          <div className="min-h-[28px] py-0.5 overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.span
                 key={noteIdx}
@@ -206,7 +206,7 @@ export function HealthPage({ water, onSetWater }: HealthPageProps) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -6, scale: 0.96 }}
                 transition={{ duration: 0.34, ease: EXPO_EASE }}
-                className="font-soft health-subtitle-shimmer inline-flex items-center gap-1.5 text-[15px] font-bold tracking-[0.02em] leading-none"
+                className="font-soft health-subtitle-shimmer inline-flex items-center gap-1.5 text-[15px] font-bold tracking-[0.02em] leading-[1.45]"
               >
                 <span aria-hidden="true" className="text-[12px] text-[#D46B9E] [-webkit-text-fill-color:#D46B9E]">✦</span>
                 {SELF_CARE_NOTES[noteIdx]}

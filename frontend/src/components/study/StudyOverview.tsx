@@ -65,8 +65,7 @@ export function StudyOverview({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.36, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-          className="room-card rounded-[22px] p-4 sm:p-5 border-[1.5px] border-[#C1D4EE]"
-          style={{ background: 'linear-gradient(155deg, #EEF5FD 0%, #D9E8F9 100%)' }}
+          className="room-card glass-sky rounded-[22px] p-4 sm:p-5 border-[1.5px] border-white/75"
         >
           <span className="block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#35557B]">
             Total learning
@@ -88,8 +87,7 @@ export function StudyOverview({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.36, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="room-card rounded-[22px] p-4 sm:p-5 border-[1.5px] border-[#EBC0D8]"
-          style={{ background: 'linear-gradient(155deg, #FEF2F8 0%, #F8DCEB 100%)' }}
+          className="room-card glass-pink rounded-[22px] p-4 sm:p-5 border-[1.5px] border-white/75"
         >
           <span className="block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#7D2B56]">
             Roadmap progress
@@ -113,8 +111,7 @@ export function StudyOverview({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.36, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="room-card rounded-[22px] p-4 sm:p-5 border-[1.5px] border-[#C4D5AB]"
-          style={{ background: 'linear-gradient(155deg, #F1F6E8 0%, #E0EACE 100%)' }}
+          className="room-card glass-sage rounded-[22px] p-4 sm:p-5 border-[1.5px] border-white/75"
         >
           <span className="block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#466126]">
             Topics completed
@@ -134,8 +131,7 @@ export function StudyOverview({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.36, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="room-card rounded-[22px] p-4 sm:p-5 border-[1.5px] border-[#ECD1A2]"
-          style={{ background: 'linear-gradient(155deg, #FFF9EB 0%, #FAEBC7 100%)' }}
+          className="room-card glass-butter rounded-[22px] p-4 sm:p-5 border-[1.5px] border-white/75"
         >
           <span className="block text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#7D551A]">
             Learning streak
@@ -162,8 +158,7 @@ export function StudyOverview({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.38, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="room-card rounded-[24px] bg-[#FFFDF8] border-[1.5px] border-[#EADCE4] p-5 flex-1 flex flex-col justify-between gap-4"
-            style={{ boxShadow: '0 6px 20px rgba(138, 43, 99, 0.05)' }}
+            className="room-card glass-cream rounded-[24px] border-[1.5px] border-white/78 p-5 flex-1 flex flex-col justify-between gap-4"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>

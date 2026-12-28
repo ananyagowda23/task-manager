@@ -319,13 +319,13 @@ export function RoadmapTracksSection({
               transition={{ duration: 0.3, delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -2.5 }}
               aria-expanded={isSelected}
-              className="room-card text-left rounded-[22px] border-[1.5px] p-4 sm:p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all min-h-[138px]"
+              className="room-card text-left rounded-[22px] border p-4 sm:p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all min-h-[138px]"
               style={{
-                background: track.surface,
-                borderColor: isSelected ? track.accent : track.border,
+                background: `linear-gradient(145deg, rgba(255, 255, 255, 0.50) 0%, ${track.accent}30 100%)`,
+                borderColor: isSelected ? track.accent : 'rgba(255, 255, 255, 0.78)',
                 boxShadow: isSelected
-                  ? `0 0 0 2px ${track.accent}55, 0 8px 20px rgba(20,20,20,0.07)`
-                  : '0 4px 14px rgba(20,20,20,0.04)',
+                  ? `0 0 0 2px ${track.accent}55, var(--glass-shadow), var(--glass-highlight)`
+                  : 'var(--glass-shadow), var(--glass-highlight)',
               }}
             >
               <div className="flex items-start justify-between gap-3 w-full">

@@ -74,14 +74,14 @@ export function AuthModal() {
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.28, ease: EXPO_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[400px] rounded-[24px] bg-[#FFFDF8] border-[1.5px] border-[#E7BDD3] p-6 shadow-[0_18px_46px_rgba(20,20,20,0.2)] space-y-5"
+            className="glass-surface glass-cream w-full max-w-[400px] rounded-[24px] p-6 space-y-5"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8A2B63]">
                   Ananya’s Room · Cloud sync
                 </span>
-                <h2 className="font-serif-editorial m-0 mt-1 text-[32px] font-bold leading-none text-[#22141B]">
+                <h2 className="font-serif-editorial m-0 mt-1 text-[32px] font-bold leading-[1.15] text-[#22141B]">
                   {user ? 'Your account' : mode === 'signin' ? 'Welcome back' : 'Create account'}
                 </h2>
               </div>

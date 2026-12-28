@@ -82,11 +82,11 @@ export function FullscreenMenu({
           </div>
 
           {/* Center oversized links */}
-          <nav className="flex-1 flex flex-col justify-center gap-1.5 sm:gap-2 py-6" aria-label="Rooms">
+          <nav className="flex-1 flex flex-col justify-center gap-2 sm:gap-3 py-6" aria-label="Rooms">
             {NAV_TABS.map((tab, i) => {
               const active = tab === activeTab;
               return (
-                <div key={tab} className="overflow-hidden pb-[0.08em]">
+                <div key={tab} className="overflow-hidden py-[0.14em]">
                   <motion.button
                     type="button"
                     initial={{ opacity: 0, y: '105%' }}
@@ -106,7 +106,7 @@ export function FullscreenMenu({
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span
-                      className="font-serif-editorial text-[38px] sm:text-[56px] font-bold leading-[1.06] tracking-[-0.02em] transition-colors"
+                      className="font-serif-editorial text-[38px] sm:text-[54px] font-bold leading-[1.18] tracking-[-0.015em] transition-colors"
                       style={{ color: active ? '#F5B8DA' : '#FFFDF8' }}
                     >
                       <span className="group-hover:text-[#F5B8DA] transition-colors">{tab}</span>
@@ -134,7 +134,7 @@ export function FullscreenMenu({
                 }}
                 className="rounded-full bg-[#F5B8DA] hover:bg-[#F5D867] text-[#141414] border-0 px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors"
               >
-                Open Focus Room →
+                Open timer
               </button>
               <button
                 type="button"
@@ -144,7 +144,7 @@ export function FullscreenMenu({
                 }}
                 className="rounded-full bg-white/12 hover:bg-white/22 text-white border border-white/20 px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors"
               >
-                Mochi Shelf
+                Open Mochi shelf
               </button>
             </div>
             <span className="font-soft text-[13px] text-white/60">

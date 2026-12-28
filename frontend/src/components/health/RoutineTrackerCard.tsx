@@ -157,10 +157,6 @@ export function RoutineTrackerCard({
     onReorder(section, items[index].id, items[targetIdx].id);
   };
 
-  const cardGradient = isSkincare
-    ? 'linear-gradient(155deg, #FFFDFB 0%, #FCEBF4 58%, #F8DCEB 100%)'
-    : 'linear-gradient(155deg, #FFFDFB 0%, #ECF4FD 58%, #DCE9F9 100%)';
-
   const barGradient = allDone
     ? 'linear-gradient(90deg, #82A64C 0%, #9BAE64 60%, #6D913B 100%)'
     : isSkincare
@@ -172,14 +168,7 @@ export function RoutineTrackerCard({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden room-card flex-1 rounded-[24px] border-[1.8px] p-5 font-soft flex flex-col gap-3.5"
-      style={{
-        background: cardGradient,
-        borderColor: accentBorder,
-        boxShadow: isSkincare
-          ? '0 6px 20px rgba(190, 98, 146, 0.13)'
-          : '0 6px 20px rgba(72, 118, 172, 0.13)',
-      }}
+      className={`relative overflow-hidden room-card ${isSkincare ? 'glass-pink' : 'glass-sky'} flex-1 rounded-[24px] border border-white/78 p-5 font-soft flex flex-col gap-3.5`}
       aria-label={title}
     >
       {/* Subtle twinkling corner sparkles */}

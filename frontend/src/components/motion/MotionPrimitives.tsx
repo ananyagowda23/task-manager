@@ -54,7 +54,7 @@ export function WordReveal({
           <span
             key={`${word}-${idx}`}
             aria-hidden="true"
-            className="inline-block overflow-hidden align-top pb-[0.14em] -mb-[0.14em] mr-[0.26em] last:mr-0"
+            className="inline-block overflow-hidden align-top pt-[0.06em] pb-[0.18em] -mb-[0.06em] mr-[0.26em] last:mr-0"
           >
             {inView ? (
               <motion.span
@@ -111,7 +111,7 @@ export function ClipLine({
 }: ClipLineProps) {
   const transition = { delay, duration, ease: EXPO_EASE };
   return (
-    <span className="block overflow-hidden pb-[0.12em] -mb-[0.06em]">
+    <span className="block overflow-hidden pt-[0.06em] pb-[0.16em]">
       {inView ? (
         <motion.span
           className={`block will-change-transform ${className}`}

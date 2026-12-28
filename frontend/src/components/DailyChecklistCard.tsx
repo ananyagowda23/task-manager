@@ -38,11 +38,11 @@ interface DailyChecklistCardProps {
 }
 
 function getProgressMessage(pct: number, total: number): string {
-  if (total === 0) return 'Add your first gentle habit below.';
-  if (pct === 0) return 'A gentle start is all you need.';
-  if (pct < 50) return 'Lovely momentum — keep going!';
-  if (pct < 100) return "Over halfway there, you're glowing!";
-  return 'Every little thing done today!';
+  if (total === 0) return 'No habits yet. Select + to add one.';
+  if (pct === 0) return '0 completed so far today.';
+  if (pct < 50) return 'Good start — keep ticking items off.';
+  if (pct < 100) return 'More than halfway done.';
+  return 'All habits completed today.';
 }
 
 export function DailyChecklistCard({

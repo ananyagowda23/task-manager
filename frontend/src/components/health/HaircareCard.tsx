@@ -136,11 +136,7 @@ export function HaircareCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden room-card rounded-[24px] border-[1.8px] border-[#B6CE93] p-5 font-soft space-y-4"
-      style={{
-        background: 'linear-gradient(155deg, #FFFDF9 0%, #F0F6E7 58%, #E1EED0 100%)',
-        boxShadow: '0 6px 20px rgba(98, 128, 62, 0.13)',
-      }}
+      className="relative overflow-hidden room-card glass-sage rounded-[24px] border border-white/78 p-5 font-soft space-y-4"
       aria-label="Haircare tracker"
     >
       {/* Delicate swaying botanical leaf & blossom flourish */}

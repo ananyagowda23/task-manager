@@ -24,6 +24,35 @@
 
   --shadow-card-hover: 0 8px 20px rgba(20, 20, 20, 0.08);
   --shadow-toast: 0 6px 18px rgba(20, 20, 20, 0.12);
+
+  /* Realistic Frosted Glassmorphism System (35–50% alpha, tuned for Intel UHD 620) */
+  --glass-blur: 18px;
+  --glass-blur-soft: 14px;
+  --glass-saturate: 142%;
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-hover: rgba(255, 255, 255, 0.96);
+  --glass-highlight:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.62),
+    inset -1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(120, 72, 98, 0.10);
+  --glass-shadow:
+    0 18px 38px rgba(74, 42, 60, 0.11),
+    0 4px 12px rgba(74, 42, 60, 0.06);
+  --glass-shadow-hover:
+    0 24px 46px rgba(74, 42, 60, 0.15),
+    0 6px 16px rgba(74, 42, 60, 0.08);
+  /* Layered curved reflection: bright upper-left pocket + subtle diagonal streak + lower catchlight */
+  --glass-sheen:
+    radial-gradient(ellipse 68% 48% at 14% 0%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.08) 26%,
+      rgba(255, 255, 255, 0) 48%,
+      rgba(255, 255, 255, 0.14) 72%,
+      rgba(255, 255, 255, 0) 100%
+    );
 }
 
 @layer base {
@@ -80,10 +109,24 @@
   font-family: var(--font-sans);
   color: var(--color-ink);
   background-color: var(--color-cream);
+  /* Crisp pastel gingham + dreamy radial bokeh so 18px frosted glass visibly refracts checks & color */
   background-image:
-    linear-gradient(90deg, var(--color-pink-tint) 50%, transparent 50%),
-    linear-gradient(var(--color-pink-tint) 50%, transparent 50%);
-  background-size: 32px 32px;
+    radial-gradient(circle at 12% 16%, rgba(245, 168, 212, 0.46) 0%, transparent 38%),
+    radial-gradient(circle at 86% 12%, rgba(164, 198, 240, 0.48) 0%, transparent 40%),
+    radial-gradient(circle at 24% 72%, rgba(248, 218, 108, 0.36) 0%, transparent 38%),
+    radial-gradient(circle at 78% 68%, rgba(155, 184, 104, 0.34) 0%, transparent 40%),
+    radial-gradient(circle at 52% 40%, rgba(245, 178, 216, 0.30) 0%, transparent 44%),
+    linear-gradient(90deg, rgba(245, 176, 214, 0.27) 50%, transparent 50%),
+    linear-gradient(rgba(245, 176, 214, 0.27) 50%, transparent 50%);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    42px 42px,
+    42px 42px;
+  background-attachment: fixed, fixed, fixed, fixed, fixed, scroll, scroll;
 }
 
 .font-script {
@@ -205,8 +248,17 @@
   }
 
   .room-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2.5px);
+    box-shadow: var(--glass-shadow-hover), var(--glass-highlight);
+    border-color: var(--glass-border-hover);
+  }
+
+  .room-card:hover::before {
+    opacity: 1;
+  }
+
+  .room-checklist-card:hover {
+    border-color: rgba(229, 169, 201, 1);
   }
 
   .room-nav-btn:hover {
@@ -236,17 +288,26 @@
   animation: study-digits-pulse 2.4s ease-in-out infinite;
 }
 
-/* Match Main.html intrinsic flex proportions (accounting for global border-box) */
+/* Frosted milky glass floating sidebar matching reference aesthetic */
 .room-sidebar {
   flex: 1 0 212px;
   max-width: 100%;
-  background: var(--color-ink);
-  color: var(--color-white);
-  border-radius: 24px;
+  background: linear-gradient(
+    168deg,
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(252, 224, 240, 0.38) 46%,
+    rgba(210, 228, 250, 0.36) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  color: #241922;
+  border-radius: 26px;
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
   transition: box-shadow 0.25s ease;
 }
 
@@ -267,72 +328,193 @@
 
 .room-card {
   position: relative;
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
   transition:
     transform 0.32s var(--ease-expo),
     box-shadow 0.32s var(--ease-expo),
-    border-color 0.22s ease;
+    border-color 0.24s ease;
+}
+
+/* Soft curved glass reflection — purely decorative, never blocks clicks/inputs/text */
+.room-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.28s var(--ease-expo);
+}
+
+/* Subtle center-top frosted pill handle like reference glass cards */
+.room-card::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 32px;
+  height: 3.5px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: rgba(74, 42, 60, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Skip top handle on small nested tiles/buttons */
+.room-card .room-card::after,
+button.room-card::after,
+.glass-surface .room-card::after {
+  content: none;
+}
+
+/* Prevent nested backdrop-filter GPU passes (keeps Intel UHD 620 silky smooth) */
+.room-card .room-card,
+.glass-surface .room-card,
+.glass-surface .glass-surface {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Reusable glass utilities for panels, pills, modals & Vision Board */
+.glass-surface {
+  position: relative;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  transition:
+    transform 0.28s var(--ease-expo),
+    box-shadow 0.28s var(--ease-expo),
+    border-color 0.24s ease;
+}
+
+.glass-pill {
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(122%);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(122%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(74, 42, 60, 0.08);
+}
+
+.glass-cream {
+  background: linear-gradient(145deg, rgba(255, 253, 246, 0.50) 0%, rgba(251, 240, 218, 0.35) 100%);
+}
+
+.glass-pink {
+  background: linear-gradient(145deg, rgba(255, 224, 242, 0.52) 0%, rgba(245, 184, 218, 0.36) 100%);
+}
+
+.glass-sky {
+  background: linear-gradient(145deg, rgba(224, 239, 255, 0.52) 0%, rgba(176, 206, 242, 0.38) 100%);
+}
+
+.glass-butter {
+  background: linear-gradient(145deg, rgba(255, 248, 214, 0.52) 0%, rgba(248, 220, 134, 0.36) 100%);
+}
+
+.glass-sage {
+  background: linear-gradient(145deg, rgba(232, 244, 214, 0.52) 0%, rgba(182, 206, 146, 0.38) 100%);
+}
+
+.glass-white {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.52) 0%, rgba(252, 244, 250, 0.34) 100%);
+}
+
+.glass-lavender {
+  background: linear-gradient(145deg, rgba(240, 232, 255, 0.52) 0%, rgba(212, 198, 246, 0.38) 100%);
+}
+
+.glass-vision-panel {
+  background: linear-gradient(145deg, rgba(255, 242, 247, 0.46) 0%, rgba(249, 216, 225, 0.30) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(136%);
+  backdrop-filter: blur(18px) saturate(136%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
+    0 14px 32px rgba(76, 2, 32, 0.09);
+}
+
+/* Graceful fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .room-card,
+  .room-sidebar,
+  .glass-surface,
+  .glass-pill,
+  .glass-vision-panel {
+    background-color: rgba(255, 253, 248, 0.94);
+  }
 }
 
 .room-streak-card {
   flex: 1 1 220px;
-  background: #FFF4E2;
+  background: linear-gradient(145deg, rgba(255, 248, 218, 0.52) 0%, rgba(252, 226, 168, 0.36) 100%);
   color: var(--color-ink);
-  border: 1.5px solid #EBD1B3;
-  border-radius: 22px;
-  padding: 18px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 20px 20px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  box-shadow: 0 4px 16px rgba(176, 128, 76, 0.08);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
 }
 
 .room-chart-card {
   flex: 2 1 340px;
-  background: var(--color-white);
-  border-radius: 22px;
-  padding: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.50) 0%, rgba(252, 238, 246, 0.34) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 22px 20px 20px;
 }
 
 .room-timer-card {
   position: relative;
   flex: 1 1 280px;
-  background: linear-gradient(160deg, #D0E0F5 0%, #B6CBEA 58%, #A9C2E6 100%);
-  border-radius: 22px;
-  padding: 18px 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(216, 234, 255, 0.54) 0%,
+    rgba(176, 204, 240, 0.38) 58%,
+    rgba(160, 192, 236, 0.42) 100%
+  );
+  border-radius: 24px;
+  padding: 20px 20px 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  border: 1.5px solid #96B3DB;
-  box-shadow: 0 4px 16px rgba(68, 102, 152, 0.14);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
 }
 
 .room-water-card {
   position: relative;
   flex: 1 1 100%;
   width: 100%;
-  background: #FFFFFF;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.52) 0%, rgba(226, 242, 255, 0.36) 100%);
   border-radius: 26px;
-  padding: 20px 22px;
+  padding: 22px 22px 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  border: 1.5px solid #ECDFE6;
-  box-shadow: 0 8px 26px rgba(138, 43, 99, 0.06);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
 }
 
 .room-checklist-card {
   position: relative;
-  background: #FFFDF8;
-  border: 2px dashed #E5A9C9;
-  border-radius: 22px;
-  padding: 18px 20px;
+  background: linear-gradient(145deg, rgba(255, 252, 244, 0.52) 0%, rgba(252, 224, 238, 0.34) 100%);
+  border: 1.5px dashed rgba(229, 152, 194, 0.85);
+  border-radius: 24px;
+  padding: 20px 20px 18px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(176, 128, 152, 0.08);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
 }
 
 .room-checklist-grid {
@@ -343,15 +525,20 @@
 
 .room-roadmap-card {
   position: relative;
-  background: linear-gradient(160deg, #EBF0E3 0%, #DAE4CA 52%, #CEDBB9 100%);
-  border: 1.5px solid #B7C99E;
-  border-radius: 22px;
-  padding: 18px 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(232, 244, 214, 0.52) 0%,
+    rgba(196, 218, 166, 0.38) 55%,
+    rgba(176, 202, 142, 0.42) 100%
+  );
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 20px 20px 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(104, 126, 74, 0.12);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
 }
 
 @keyframes roadmap-node-pulse {
@@ -732,30 +919,32 @@
   animation: icon-wiggle-soft 0.75s ease-in-out;
 }
 
-/* Handwritten diary paper sheen for Wellness Journal */
+/* Translucent frosted diary paper sheen for Wellness Journal */
 .journal-diary-paper {
   background-image:
-    linear-gradient(155deg, rgba(255, 253, 249, 0.96) 0%, rgba(252, 241, 247, 0.92) 56%, rgba(251, 245, 230, 0.95) 100%),
+    linear-gradient(145deg, rgba(255, 253, 249, 0.52) 0%, rgba(252, 228, 242, 0.36) 56%, rgba(251, 245, 230, 0.42) 100%),
     repeating-linear-gradient(
       0deg,
       transparent 0px,
       transparent 27px,
-      rgba(224, 172, 200, 0.14) 27px,
-      rgba(224, 172, 200, 0.14) 28px
+      rgba(224, 152, 192, 0.20) 27px,
+      rgba(224, 152, 192, 0.20) 28px
     );
 }
 
 .room-mochi-card {
-  background: var(--color-pink);
-  border-radius: 22px;
-  padding: 20px;
+  background: linear-gradient(145deg, rgba(252, 198, 228, 0.54) 0%, rgba(242, 168, 208, 0.36) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 22px 20px 20px;
   text-align: center;
 }
 
 .room-tonight-card {
-  background: var(--color-white);
-  border-radius: 22px;
-  padding: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.50) 0%, rgba(248, 236, 244, 0.34) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 22px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1369,6 +1558,7 @@
   }
 
   .room-card:hover,
+  .glass-surface:hover,
   .room-nav-btn:hover,
   .room-habit-btn:hover,
   .room-water-cup:hover {

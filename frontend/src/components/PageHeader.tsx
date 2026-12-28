@@ -64,10 +64,10 @@ export function PageHeader({ tabNote, activeTab }: PageHeaderProps) {
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h1 className="font-serif-editorial font-semibold text-[40px] sm:text-[44px] m-0 leading-[1.08] tracking-[-0.02em] text-[#23191E]">
+        <h1 className="font-serif-editorial font-semibold text-[40px] sm:text-[44px] m-0 leading-[1.18] tracking-[-0.015em] text-[#23191E]">
           {greeting.title}
         </h1>
-        <span className="font-soft inline-flex items-center gap-1.5 text-[13.5px] font-medium tracking-[0.02em] text-[#8A2B63]/85 leading-none">
+        <span className="font-soft inline-flex items-center gap-1.5 text-[13.5px] font-medium tracking-[0.02em] text-[#8A2B63]/85 leading-[1.4]">
           <span aria-hidden="true" className="text-[11px] opacity-80">✦</span>
           {greeting.subtitle}
         </span>

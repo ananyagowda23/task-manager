@@ -33,8 +33,7 @@ export function LearningInsightsCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="room-card rounded-[26px] bg-[#FBF5E6] border-[1.5px] border-[#E7D8BE] p-5 sm:p-6 space-y-5 font-soft"
-      style={{ boxShadow: '0 8px 26px rgba(138, 102, 54, 0.06)' }}
+      className="room-card glass-butter rounded-[26px] border border-white/78 p-5 sm:p-6 space-y-5 font-soft"
       aria-label="Learning progress and motivation"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">

@@ -18,11 +18,11 @@ export function Sidebar({ activeTab, onSelectTab }: SidebarProps) {
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.44, ease: EXPO_EASE }}
     >
-      <div className="px-[10px] pb-[18px]">
-        <div className="font-script text-[28px] leading-[1.25] text-white">
+      <div className="px-[10px] pb-[20px]">
+        <div className="font-script text-[28px] leading-[1.58] pb-1 text-[#221620]">
           my room ✿
         </div>
-        <div className="font-hand text-[17px] leading-[1.1] text-[#F5B8DA] mt-[2px]">
+        <div className="font-hand text-[12px] uppercase tracking-[0.18em] leading-[1.4] text-[#8A2B63] mt-1">
           a cozy corner
         </div>
       </div>
@@ -35,30 +35,36 @@ export function Sidebar({ activeTab, onSelectTab }: SidebarProps) {
             type="button"
             onClick={() => onSelectTab(name)}
             aria-current={isActive ? 'page' : undefined}
-            className="room-nav-btn"
+            className="room-nav-btn flex items-center justify-between"
             style={{
-              color: isActive ? '#141414' : '#fff',
-              fontWeight: isActive ? 500 : 400,
+              color: isActive ? '#1C141A' : '#4E3947',
+              fontWeight: isActive ? 600 : 500,
             }}
           >
             {isActive && (
               <motion.span
                 layoutId="activeNavPill"
-                className="absolute inset-0 rounded-[14px] bg-[#F5B8DA]"
+                className="absolute inset-0 rounded-[14px] bg-white/92 border border-white shadow-[0_6px_16px_rgba(74,42,60,0.09),inset_0_1px_0_rgba(255,255,255,1)]"
                 transition={SPRING_SNAPPY}
                 aria-hidden="true"
               />
             )}
             <span className="relative z-10">{name}</span>
+            {isActive && (
+              <span
+                aria-hidden="true"
+                className="relative z-10 w-1.5 h-1.5 rounded-full bg-[#221620]"
+              />
+            )}
           </button>
         );
       })}
 
-      <div className="mt-auto pt-4 border-t border-white/15">
+      <div className="mt-auto pt-4 border-t border-[#4A2A3C]/10">
         <button
           type="button"
           onClick={() => setAuthModalOpen(true)}
-          className="w-full rounded-[14px] bg-white/10 hover:bg-white/20 border-0 px-3 py-2.5 text-left text-[13px] font-medium text-white flex items-center gap-2 cursor-pointer transition-colors"
+          className="w-full rounded-[14px] bg-white/55 hover:bg-white/85 border border-white/80 px-3 py-2.5 text-left text-[13px] font-semibold text-[#2E1F29] flex items-center gap-2 cursor-pointer transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
         >
           <span
             aria-hidden="true"
@@ -66,12 +72,12 @@ export function Sidebar({ activeTab, onSelectTab }: SidebarProps) {
             style={{
               backgroundColor:
                 syncStatus === 'connected'
-                  ? '#9BAE64'
+                  ? '#7C9A51'
                   : syncStatus === 'syncing'
-                    ? '#F5D867'
+                    ? '#D99E28'
                     : user
                       ? '#E07AB5'
-                      : 'rgba(255,255,255,0.4)',
+                      : 'rgba(74,42,60,0.3)',
             }}
           />
           <span className="truncate">

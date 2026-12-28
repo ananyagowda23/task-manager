@@ -137,8 +137,7 @@ export function CareerDeadlinesSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-      className="room-card rounded-[26px] bg-[#FFFDF8] border-[1.5px] border-[#C5D8EE] p-5 sm:p-6 space-y-4 font-soft"
-      style={{ boxShadow: '0 8px 24px rgba(56, 92, 144, 0.05)' }}
+      className="room-card glass-sky rounded-[26px] border border-white/78 p-5 sm:p-6 space-y-4 font-soft"
       aria-label="Upcoming deadlines and events"
     >
       <div className="flex flex-wrap items-end justify-between gap-2">

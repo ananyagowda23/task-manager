@@ -180,8 +180,7 @@ export function ReadingTrackerCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="room-card rounded-[26px] bg-[#FFFFFF] border-[1.5px] border-[#ECDFE6] p-5 sm:p-6 font-soft space-y-4"
-      style={{ boxShadow: '0 8px 26px rgba(138, 43, 99, 0.06)' }}
+      className="room-card glass-white rounded-[26px] border border-white/78 p-5 sm:p-6 font-soft space-y-4"
       aria-label="30-minute daily reading tracker"
     >
       {/* Header Row */}

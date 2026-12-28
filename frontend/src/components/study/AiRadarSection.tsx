@@ -88,11 +88,7 @@ export function AiRadarSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="room-card rounded-[26px] border-[1.5px] border-[#C8D8EE] p-5 sm:p-6 space-y-4 font-soft"
-      style={{
-        background: 'linear-gradient(155deg, #F6FAFF 0%, #FFFDF8 56%, #FDF2F8 100%)',
-        boxShadow: '0 8px 26px rgba(56, 92, 144, 0.06)',
-      }}
+      className="room-card glass-sky rounded-[26px] border border-white/78 p-5 sm:p-6 space-y-4 font-soft"
       aria-label="AI Radar news and updates"
     >
       {/* Header */}

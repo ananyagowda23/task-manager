@@ -41,8 +41,7 @@ export function PrepChecklistSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-      className="room-card rounded-[26px] bg-[#FFFDF8] border-[1.5px] border-[#C9D8B2] p-5 sm:p-6 space-y-4 font-soft"
-      style={{ boxShadow: '0 8px 24px rgba(104, 126, 74, 0.06)' }}
+      className="room-card glass-sage rounded-[26px] border border-white/78 p-5 sm:p-6 space-y-4 font-soft"
       aria-label="Getting interview-ready preparation tracker"
     >
       <div className="flex flex-wrap items-end justify-between gap-2">

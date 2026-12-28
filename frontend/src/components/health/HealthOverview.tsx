@@ -54,11 +54,7 @@ export function HealthOverview({ summary, streakInfo }: HealthOverviewProps) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden room-card rounded-[24px] border-[1.8px] border-[#E7B1CE] p-5 flex flex-col justify-between gap-3.5"
-        style={{
-          background: 'linear-gradient(155deg, #FFFDFB 0%, #FCEBF4 62%, #F9DFEE 100%)',
-          boxShadow: '0 6px 20px rgba(190, 98, 146, 0.14)',
-        }}
+        className="relative overflow-hidden room-card glass-pink rounded-[24px] border-[1.5px] border-white/75 p-5 flex flex-col justify-between gap-3.5"
         aria-label="Daily self-care progress"
       >
         {/* Tasteful miniature celebration when all routines are complete */}
@@ -246,11 +242,7 @@ export function HealthOverview({ summary, streakInfo }: HealthOverviewProps) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.34, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden room-card rounded-[24px] border-[1.8px] border-[#E8C089] p-5 flex flex-col justify-between gap-3"
-        style={{
-          background: 'linear-gradient(155deg, #FFFDF7 0%, #FCEFD8 56%, #F8DFBA 100%)',
-          boxShadow: '0 6px 20px rgba(186, 128, 48, 0.14)',
-        }}
+        className="relative overflow-hidden room-card glass-butter rounded-[24px] border-[1.5px] border-white/75 p-5 flex flex-col justify-between gap-3"
         aria-label="Self-care streak"
       >
         {/* Twinkling warm sparkles */}

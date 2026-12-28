@@ -46,7 +46,7 @@ export function TonightCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <h2 className="m-0 text-[17px] font-semibold text-[#141414]">Tonight</h2>
-          <span className="font-pixel text-[12px] rounded-[99px] px-2 py-[1px] bg-[#FBF5E6] text-[#141414] whitespace-nowrap">
+          <span className="font-pixel text-[12px] rounded-[99px] px-2 py-[1px] bg-white/60 text-[#141414] whitespace-nowrap border border-white/80">
             {stats.completed}/{stats.total}
           </span>
         </div>
@@ -64,22 +64,22 @@ export function TonightCard({
             kind="moon"
             angle={8}
             label="Tap moon sticker"
-            onActivate={() => onStickerClick('Wishing you a cozy, restful night.')}
+            onActivate={() => onStickerClick('Good night — rest well.')}
           />
         </div>
       </div>
 
       {stats.total > 0 && (
-        <div className="text-[12px] text-[#141414]/65 -mt-1">
+        <div className="text-[12px] text-[#3B2933]/80 -mt-1">
           {stats.pending === 0
-            ? 'Evening routine complete! Sweet dreams.'
-            : `${stats.upcoming} upcoming · ${stats.pending} pending (IST)`}
+            ? 'All evening tasks done.'
+            : `${stats.upcoming} upcoming · ${stats.pending} left (IST)`}
         </div>
       )}
 
       {tasks.length === 0 ? (
-        <div className="rounded-[12px] bg-[#FBF5E6] p-3 text-[13px] text-[#141414]/70 text-center">
-          No evening tasks scheduled. Click + to add one.
+        <div className="rounded-[12px] bg-white/50 border border-white/75 p-3 text-[13px] text-[#3B2933]/80 text-center">
+          No tasks for tonight. Select + to add one.
         </div>
       ) : (
         tasks.map((task) => {

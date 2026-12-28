@@ -103,20 +103,14 @@ export function StudyPage({
       </div>
 
       {/* Editorial Studio Header */}
-      <header className="relative z-10 rounded-[28px] border-[1.5px] border-[#DFD2DA] px-5 sm:px-8 py-6 sm:py-7 overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(145deg, rgba(255,253,248,0.96) 0%, rgba(235,243,253,0.92) 48%, rgba(252,237,245,0.92) 100%)',
-          boxShadow: '0 8px 28px rgba(138, 43, 99, 0.06)',
-        }}
-      >
+      <header className="room-card glass-sky relative z-10 rounded-[28px] border border-white/78 px-5 sm:px-8 py-6 sm:py-7 overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#5C4C63]">
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#5A8FD1]" />
               {todayFormatted} · IST
             </span>
-            <h1 className="font-serif-editorial m-0 text-[40px] sm:text-[54px] font-bold leading-[0.98] tracking-[-0.025em]">
+            <h1 className="font-serif-editorial m-0 text-[40px] sm:text-[54px] font-bold leading-[1.15] tracking-[-0.015em]">
               <WordReveal
                 text="Your little learning studio"
                 wordClassName="health-title-shimmer"
@@ -124,8 +118,8 @@ export function StudyPage({
                 duration={0.78}
               />
             </h1>
-            <p className="m-0 font-sans text-[15px] sm:text-[16px] font-medium text-[#664A5B]">
-              Quiet focus, steady tracks, and gentle curiosity every day.
+            <p className="m-0 font-sans text-[15px] sm:text-[16px] font-medium text-[#4A3644]">
+              Study timer, learning roadmap, notes, and projects in one place.
             </p>
           </div>
 

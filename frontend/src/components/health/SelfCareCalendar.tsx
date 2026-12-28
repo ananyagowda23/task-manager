@@ -84,11 +84,7 @@ export function SelfCareCalendar({ todayIST, getRecordsForDate }: SelfCareCalend
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden room-card rounded-[24px] border-[1.8px] border-[#EBC4D8] p-5 font-soft space-y-3.5 flex flex-col justify-between"
-      style={{
-        background: 'linear-gradient(155deg, #FFFDFB 0%, #FDF2F7 65%, #FBF5E6 100%)',
-        boxShadow: '0 6px 20px rgba(176, 108, 146, 0.12)',
-      }}
+      className="relative overflow-hidden room-card glass-pink rounded-[24px] border border-white/78 p-5 font-soft space-y-3.5 flex flex-col justify-between"
       aria-label="Monthly self-care calendar"
     >
       <div className="space-y-3">

@@ -112,8 +112,8 @@ export function InternshipPage() {
         className="relative z-10 rounded-[28px] border-[1.5px] border-[#E7CBD9] px-5 sm:px-8 py-6 sm:py-7"
         style={{
           background:
-            'linear-gradient(145deg, rgba(255,253,248,0.96) 0%, rgba(252,237,245,0.92) 52%, rgba(235,244,225,0.9) 100%)',
-          boxShadow: '0 8px 28px rgba(138, 43, 99, 0.06)',
+            'linear-gradient(145deg, rgba(255,253,248,0.48) 0%, rgba(252,226,242,0.36) 52%, rgba(226,242,208,0.36) 100%)',
+          boxShadow: 'var(--glass-shadow), var(--glass-highlight)',
         }}
       >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -122,7 +122,7 @@ export function InternshipPage() {
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#E07AB5]" />
               {todayFormatted} · IST
             </span>
-            <h1 className="font-serif-editorial m-0 text-[40px] sm:text-[54px] font-bold leading-[0.98] tracking-[-0.025em]">
+            <h1 className="font-serif-editorial m-0 text-[40px] sm:text-[54px] font-bold leading-[1.15] tracking-[-0.015em]">
               <WordReveal
                 text="My little career corner"
                 wordClassName="health-title-shimmer"
@@ -130,8 +130,8 @@ export function InternshipPage() {
                 duration={0.78}
               />
             </h1>
-            <p className="m-0 font-sans text-[15px] sm:text-[16px] font-medium text-[#664A5B]">
-              One thoughtful application, one small win at a time.
+            <p className="m-0 font-sans text-[15px] sm:text-[16px] font-medium text-[#4A3644]">
+              Applications, prep checklists, deadlines, and weekly career goals.
             </p>
           </div>
 
@@ -141,7 +141,7 @@ export function InternshipPage() {
                 key={link.id}
                 type="button"
                 onClick={() => scrollTo(link.id)}
-                className="rounded-full bg-white/85 hover:bg-[#141414] hover:text-white border border-[#DECED8] px-3.5 py-1.5 text-[12.5px] font-bold text-[#4C3944] cursor-pointer transition-colors"
+                className="glass-pill rounded-full bg-white/72 hover:bg-[#141414] hover:text-white border border-white/82 px-3.5 py-1.5 text-[12.5px] font-bold text-[#4C3944] cursor-pointer transition-colors"
               >
                 {link.label}
               </button>
@@ -157,43 +157,37 @@ export function InternshipPage() {
           {
             label: 'Total applications',
             value: intern.summary.total,
-            bg: 'linear-gradient(155deg, #FFFDF8 0%, #FBF3E8 100%)',
-            border: '#E6D6C0',
+            glass: 'glass-cream',
             text: '#5B452C',
           },
           {
             label: 'In progress',
             value: intern.summary.inProgress,
-            bg: 'linear-gradient(155deg, #EEF5FD 0%, #DCEAF9 100%)',
-            border: '#C0D5EE',
+            glass: 'glass-sky',
             text: '#1E3C60',
           },
           {
             label: 'Interviews',
             value: intern.summary.interviews,
-            bg: 'linear-gradient(155deg, #FEF2F8 0%, #F9E0EE 100%)',
-            border: '#EBBFD8',
+            glass: 'glass-pink',
             text: '#5B1F3F',
           },
           {
             label: 'Offers received',
             value: intern.summary.offers,
-            bg: 'linear-gradient(155deg, #F1F7E7 0%, #E1EED0 100%)',
-            border: '#C2D5A5',
+            glass: 'glass-sage',
             text: '#2B4217',
           },
           {
             label: 'To follow up',
             value: intern.summary.followUps,
-            bg: 'linear-gradient(155deg, #FFF9EB 0%, #FAECC9 100%)',
-            border: '#EAD19F',
+            glass: 'glass-butter',
             text: '#6A4A17',
           },
         ].map((card) => (
           <div
             key={card.label}
-            className="room-card rounded-[20px] border-[1.5px] p-4 flex flex-col justify-between gap-1"
-            style={{ background: card.bg, borderColor: card.border }}
+            className={`room-card ${card.glass} rounded-[20px] border-[1.5px] border-white/75 p-4 flex flex-col justify-between gap-1`}
           >
             <span className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: card.text }}>
               {card.label}

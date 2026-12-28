@@ -23,8 +23,7 @@ export function CareerPathsSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-      className="room-card rounded-[26px] bg-[#FBF5E6] border-[1.5px] border-[#E8D8BC] p-5 sm:p-6 space-y-4 font-soft"
-      style={{ boxShadow: '0 8px 24px rgba(138, 102, 54, 0.05)' }}
+      className="room-card glass-butter rounded-[26px] border border-white/78 p-5 sm:p-6 space-y-4 font-soft"
       aria-label="Roles I'm exploring"
     >
       <div className="flex flex-wrap items-end justify-between gap-2">

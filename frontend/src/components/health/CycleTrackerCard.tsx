@@ -57,7 +57,7 @@ export function CycleTrackerCard({
   if (!cycle.enabled) {
     return (
       <section
-        className="room-card rounded-[22px] bg-[#FFFDF8] border border-dashed border-[#DFB6CC] p-4 font-soft space-y-2"
+        className="room-card glass-cream rounded-[22px] border border-dashed border-[#DFB6CC] p-4 font-soft space-y-2"
         aria-label="Optional cycle tracker"
       >
         <div className="flex items-start justify-between gap-2">
@@ -90,11 +90,7 @@ export function CycleTrackerCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.44, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden room-card rounded-[24px] border-[1.8px] border-[#EBC4D8] p-5 font-soft space-y-3"
-      style={{
-        background: 'linear-gradient(155deg, #FFFDFB 0%, #FCF0F6 64%, #F9E3EE 100%)',
-        boxShadow: '0 6px 20px rgba(178, 108, 146, 0.12)',
-      }}
+      className="relative overflow-hidden room-card glass-pink rounded-[24px] border border-white/78 p-5 font-soft space-y-3"
       aria-label="Private cycle tracker"
     >
       <div className="flex items-start justify-between gap-2">
