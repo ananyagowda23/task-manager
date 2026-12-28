@@ -1,0 +1,1452 @@
+[
+  {
+    "slug": "foundations",
+    "number_label": "01",
+    "title": "Programming foundations",
+    "short_title": "Foundations",
+    "theme_id": "sky",
+    "topics": [
+      {
+        "slug": "found-python-java",
+        "title": "Python or Java fundamentals",
+        "description": "Variables, control flow, functions, collections, error handling, and idiomatic syntax.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 18,
+        "default_subtopics": [
+          "Syntax & control flow",
+          "Functions & modules",
+          "File I/O & exceptions",
+          "Standard library basics"
+        ],
+        "display_order": 1,
+        "prerequisites": []
+      },
+      {
+        "slug": "found-oop",
+        "title": "OOP",
+        "description": "Model software cleanly using encapsulation, inheritance, polymorphism, and composition.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "Classes & objects",
+          "Inheritance vs composition",
+          "Interfaces & abstraction",
+          "Clean design basics"
+        ],
+        "display_order": 2,
+        "prerequisites": [
+          "found-python-java"
+        ]
+      },
+      {
+        "slug": "found-data-structures",
+        "title": "Data structures",
+        "description": "Understand lists, maps, sets, tuples, trees, and when each structure shines.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 16,
+        "default_subtopics": [
+          "Arrays & dynamic lists",
+          "Hash maps & sets",
+          "Stacks, queues & deques",
+          "Choosing the right structure"
+        ],
+        "display_order": 3,
+        "prerequisites": [
+          "found-python-java"
+        ]
+      },
+      {
+        "slug": "found-complexity",
+        "title": "Problem-solving and complexity analysis",
+        "description": "Break unfamiliar problems into small steps and reason about Big-O time and memory.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 12,
+        "default_subtopics": [
+          "Problem decomposition",
+          "Edge cases & invariants",
+          "Big-O notation basics",
+          "Space vs time trade-offs"
+        ],
+        "display_order": 4,
+        "prerequisites": [
+          "found-data-structures"
+        ]
+      },
+      {
+        "slug": "found-git",
+        "title": "Git and GitHub",
+        "description": "Confident branching, commits, pull requests, merge conflicts, and clean READMEs.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Commits & staging",
+          "Branches & merges",
+          "Pull requests & code review",
+          "Resolving conflicts"
+        ],
+        "display_order": 5,
+        "prerequisites": []
+      },
+      {
+        "slug": "found-linux",
+        "title": "Linux fundamentals",
+        "description": "Navigate the terminal comfortably, manage permissions, processes, and shell scripts.",
+        "tier": "job-ready",
+        "level": "beginner",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Filesystem & paths",
+          "Permissions & env vars",
+          "Pipes, grep & redirection",
+          "Basic bash scripting"
+        ],
+        "display_order": 6,
+        "prerequisites": []
+      }
+    ]
+  },
+  {
+    "slug": "dsa",
+    "number_label": "02",
+    "title": "DSA and coding interviews",
+    "short_title": "DSA",
+    "theme_id": "pink",
+    "topics": [
+      {
+        "slug": "dsa-arrays-strings",
+        "title": "Arrays and strings",
+        "description": "Master traversals, prefix sums, in-place edits, and string manipulation patterns.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "Prefix sums",
+          "In-place transformations",
+          "String builders & parsing",
+          "Matrix traversals"
+        ],
+        "display_order": 1,
+        "prerequisites": []
+      },
+      {
+        "slug": "dsa-hashing",
+        "title": "Hashing",
+        "description": "Trade a little memory for instant lookups using frequency maps and seen sets.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Frequency counters",
+          "Two-sum & grouping",
+          "Subarray sum hashing",
+          "Hash collisions overview"
+        ],
+        "display_order": 2,
+        "prerequisites": [
+          "dsa-arrays-strings"
+        ]
+      },
+      {
+        "slug": "dsa-two-pointers",
+        "title": "Two pointers and sliding window",
+        "description": "Solve contiguous subarray, substring, and sorted-pair problems in linear time.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Opposite-end pointers",
+          "Fast & slow pointers",
+          "Fixed-size windows",
+          "Variable shrinking windows"
+        ],
+        "display_order": 3,
+        "prerequisites": [
+          "dsa-arrays-strings"
+        ]
+      },
+      {
+        "slug": "dsa-search-sort",
+        "title": "Searching and sorting",
+        "description": "Binary search (including on answers) and classic sorting mechanics.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Binary search bounds",
+          "Binary search on answer",
+          "Merge & quick sort ideas",
+          "Custom comparators"
+        ],
+        "display_order": 4,
+        "prerequisites": []
+      },
+      {
+        "slug": "dsa-recursion",
+        "title": "Recursion and backtracking",
+        "description": "Think in call stacks, base cases, and decision trees for permutations and subsets.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "Call stack tracing",
+          "Subsets & combinations",
+          "Permutations & pruning",
+          "Grid backtracking"
+        ],
+        "display_order": 5,
+        "prerequisites": []
+      },
+      {
+        "slug": "dsa-linked-lists",
+        "title": "Linked lists",
+        "description": "Pointer rewiring, cycle detection, dummy nodes, and merging sorted lists.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Reversal patterns",
+          "Cycle detection (Floyd)",
+          "Dummy head trick",
+          "LRU cache intro"
+        ],
+        "display_order": 6,
+        "prerequisites": []
+      },
+      {
+        "slug": "dsa-stacks-queues",
+        "title": "Stacks and queues",
+        "description": "Parentheses matching, monotonic stacks, BFS queues, and deque tricks.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Valid parentheses & eval",
+          "Monotonic stack",
+          "Queue via stacks",
+          "Sliding window max"
+        ],
+        "display_order": 7,
+        "prerequisites": []
+      },
+      {
+        "slug": "dsa-trees",
+        "title": "Trees and binary search trees",
+        "description": "DFS/BFS traversals, tree DP, LCA, and BST invariants.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 12,
+        "default_subtopics": [
+          "Pre/in/post-order DFS",
+          "Level-order BFS",
+          "Height, diameter & LCA",
+          "BST validation & search"
+        ],
+        "display_order": 8,
+        "prerequisites": [
+          "dsa-recursion",
+          "dsa-stacks-queues"
+        ]
+      },
+      {
+        "slug": "dsa-heaps",
+        "title": "Heaps",
+        "description": "Priority queues for top-K elements, k-way merges, and running medians.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Min & max heaps",
+          "Top-K pattern",
+          "Merge K sorted lists",
+          "Two-heap median"
+        ],
+        "display_order": 9,
+        "prerequisites": [
+          "dsa-trees"
+        ]
+      },
+      {
+        "slug": "dsa-graphs",
+        "title": "Graphs",
+        "description": "BFS, DFS, topological sort, shortest paths, and union-find essentials.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 14,
+        "default_subtopics": [
+          "Adjacency lists & grids",
+          "BFS / DFS & cycles",
+          "Topological sort",
+          "Dijkstra & Union-Find"
+        ],
+        "display_order": 10,
+        "prerequisites": [
+          "dsa-trees"
+        ]
+      },
+      {
+        "slug": "dsa-greedy",
+        "title": "Greedy algorithms",
+        "description": "Intervals, local choices that prove globally optimal, and counterexample checks.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Interval scheduling",
+          "Sorting + greedy",
+          "Jump/reach patterns",
+          "Checking optimality"
+        ],
+        "display_order": 11,
+        "prerequisites": []
+      },
+      {
+        "slug": "dsa-dp",
+        "title": "Dynamic programming",
+        "description": "Move calmly from memoized recursion to bottom-up tables across classic states.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 20,
+        "default_subtopics": [
+          "1D state transitions",
+          "Knapsack & subsets",
+          "2D grids & LCS",
+          "State compression ideas"
+        ],
+        "display_order": 12,
+        "prerequisites": [
+          "dsa-recursion"
+        ]
+      },
+      {
+        "slug": "dsa-complexity",
+        "title": "Time and space complexity",
+        "description": "Confidently explain complexity of your code during interviews, including recursion stack.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 5,
+        "default_subtopics": [
+          "Amortized analysis",
+          "Recursion stack depth",
+          "Input constraint cues",
+          "Clean spoken walkthroughs"
+        ],
+        "display_order": 13,
+        "prerequisites": []
+      },
+      {
+        "slug": "dsa-practice",
+        "title": "Regular coding practice",
+        "description": "Steady timed drills, revisiting missed patterns, and practicing talking out loud.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 25,
+        "default_subtopics": [
+          "Timed problem sets",
+          "Spaced repetition log",
+          "Dry-run debugging",
+          "Mock interview explanations"
+        ],
+        "display_order": 14,
+        "prerequisites": []
+      }
+    ]
+  },
+  {
+    "slug": "databases",
+    "number_label": "03",
+    "title": "Databases and SQL",
+    "short_title": "SQL & DBs",
+    "theme_id": "sage",
+    "topics": [
+      {
+        "slug": "db-relational",
+        "title": "Relational databases",
+        "description": "Understand how RDBMS engines store data, enforce consistency, and answer queries.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 5,
+        "default_subtopics": [
+          "Tables, rows & schemas",
+          "SQL vs NoSQL overview",
+          "ACID intuition",
+          "Database clients"
+        ],
+        "display_order": 1,
+        "prerequisites": []
+      },
+      {
+        "slug": "db-keys",
+        "title": "Tables, keys and relationships",
+        "description": "Model 1:1, 1:N, and M:N relationships with primary, foreign, and unique keys.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 5,
+        "default_subtopics": [
+          "Primary & foreign keys",
+          "Constraints & defaults",
+          "ER diagrams",
+          "Cascade behaviors"
+        ],
+        "display_order": 2,
+        "prerequisites": [
+          "db-relational"
+        ]
+      },
+      {
+        "slug": "db-select",
+        "title": "SELECT, WHERE, ORDER BY",
+        "description": "Filter, sort, alias, paginate, and handle NULL values cleanly.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 4,
+        "default_subtopics": [
+          "SELECT and WHERE",
+          "Sorting and filtering",
+          "NULL & COALESCE",
+          "LIMIT & CASE expressions"
+        ],
+        "display_order": 3,
+        "prerequisites": []
+      },
+      {
+        "slug": "db-joins",
+        "title": "Joins",
+        "description": "Combine normalized tables confidently using inner, left, right, full, and self joins.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "INNER & LEFT JOIN",
+          "Anti-joins & NULL traps",
+          "Self joins",
+          "Multi-table join clarity"
+        ],
+        "display_order": 4,
+        "prerequisites": [
+          "db-keys",
+          "db-select"
+        ]
+      },
+      {
+        "slug": "db-groupby",
+        "title": "GROUP BY and aggregate functions",
+        "description": "Summarize cohorts and metrics with COUNT, SUM, AVG, GROUP BY, and HAVING.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 5,
+        "default_subtopics": [
+          "Aggregate functions (COUNT/SUM/AVG)",
+          "GROUP BY and HAVING",
+          "Conditional aggregates",
+          "SQL execution order"
+        ],
+        "display_order": 5,
+        "prerequisites": [
+          "db-select"
+        ]
+      },
+      {
+        "slug": "db-ctes",
+        "title": "Subqueries and CTEs",
+        "description": "Write readable multi-step SQL using WITH blocks, EXISTS, and correlated subqueries.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Subqueries (scalar & IN)",
+          "EXISTS vs IN",
+          "CTEs (WITH pipelines)",
+          "Recursive CTE preview"
+        ],
+        "display_order": 6,
+        "prerequisites": [
+          "db-joins",
+          "db-groupby"
+        ]
+      },
+      {
+        "slug": "db-windows",
+        "title": "Window functions",
+        "description": "Rank, compare rows, and build running totals without collapsing your dataset.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "ROW_NUMBER & RANK",
+          "LAG / LEAD comparisons",
+          "Running sums & frames",
+          "PARTITION BY patterns"
+        ],
+        "display_order": 7,
+        "prerequisites": [
+          "db-ctes"
+        ]
+      },
+      {
+        "slug": "db-indexing",
+        "title": "Indexing and query optimization",
+        "description": "Read EXPLAIN plans, design composite indexes, and avoid slow full-table scans.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Indexes (B-tree basics)",
+          "Composite index order",
+          "Query optimization & EXPLAIN",
+          "Avoiding N+1 queries"
+        ],
+        "display_order": 8,
+        "prerequisites": [
+          "db-joins"
+        ]
+      },
+      {
+        "slug": "db-transactions",
+        "title": "Transactions and normalization",
+        "description": "Keep data trustworthy with 1NF–3NF design, transactions, and isolation levels.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "1NF, 2NF, 3NF",
+          "When to denormalize",
+          "BEGIN / COMMIT / ROLLBACK",
+          "Isolation anomalies"
+        ],
+        "display_order": 9,
+        "prerequisites": [
+          "db-keys"
+        ]
+      },
+      {
+        "slug": "db-postgres-project",
+        "title": "PostgreSQL and practical database projects",
+        "description": "Put everything together in Postgres with migrations, JSONB basics, and real queries.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 14,
+        "default_subtopics": [
+          "Postgres types & JSONB",
+          "Migrations (Alembic)",
+          "Seed & backup basics",
+          "End-to-end mini project"
+        ],
+        "display_order": 10,
+        "prerequisites": [
+          "db-windows",
+          "db-indexing"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "core-cs",
+    "number_label": "04",
+    "title": "Core computer science",
+    "short_title": "Core CS",
+    "theme_id": "butter",
+    "topics": [
+      {
+        "slug": "cs-os",
+        "title": "Operating systems",
+        "description": "How the OS coordinates CPU, memory, filesystems, and hardware safely.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Kernel vs user mode",
+          "System calls",
+          "CPU scheduling basics",
+          "Filesystem structure"
+        ],
+        "display_order": 1,
+        "prerequisites": []
+      },
+      {
+        "slug": "cs-processes",
+        "title": "Processes and threads",
+        "description": "Compare isolated processes, lightweight threads, async I/O, and context switches.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Memory layout",
+          "Context switching",
+          "Threads vs processes",
+          "Async event loop intro"
+        ],
+        "display_order": 2,
+        "prerequisites": [
+          "cs-os"
+        ]
+      },
+      {
+        "slug": "cs-memory",
+        "title": "Memory management",
+        "description": "Virtual memory, paging, stack vs heap, and garbage collection fundamentals.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Stack vs heap",
+          "Virtual memory & paging",
+          "Caching locality",
+          "GC intuition"
+        ],
+        "display_order": 3,
+        "prerequisites": [
+          "cs-os"
+        ]
+      },
+      {
+        "slug": "cs-deadlocks",
+        "title": "Deadlocks and concurrency",
+        "description": "Spot race conditions, understand locks/mutexes, and prevent deadlocks.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Race conditions",
+          "Mutexes & semaphores",
+          "4 deadlock conditions",
+          "Avoidance strategies"
+        ],
+        "display_order": 4,
+        "prerequisites": [
+          "cs-processes"
+        ]
+      },
+      {
+        "slug": "cs-networks",
+        "title": "Computer networks",
+        "description": "Understand layered networking from packets and routers to reliable app traffic.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "OSI & TCP/IP layers",
+          "IP addresses & subnets",
+          "Latency vs bandwidth",
+          "Proxies & NAT"
+        ],
+        "display_order": 5,
+        "prerequisites": []
+      },
+      {
+        "slug": "cs-http",
+        "title": "HTTP/HTTPS",
+        "description": "Methods, status codes, headers, cookies, CORS, and how TLS secures requests.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 4,
+        "default_subtopics": [
+          "Methods & status codes",
+          "Headers & caching",
+          "CORS intuition",
+          "TLS handshake basics"
+        ],
+        "display_order": 6,
+        "prerequisites": []
+      },
+      {
+        "slug": "cs-dns-tcp",
+        "title": "DNS, TCP/IP and UDP",
+        "description": "What really happens when you hit Enter in a browser, down to TCP handshakes.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "DNS resolution chain",
+          "TCP 3-way handshake",
+          "TCP vs UDP trade-offs",
+          "WebSockets intro"
+        ],
+        "display_order": 7,
+        "prerequisites": [
+          "cs-networks"
+        ]
+      },
+      {
+        "slug": "cs-rest",
+        "title": "REST APIs",
+        "description": "Design intuitive endpoints, pagination, validation, and consistent error shapes.",
+        "tier": "job-ready",
+        "level": "beginner",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Resource naming",
+          "Idempotency",
+          "Pagination & filtering",
+          "OpenAPI docs"
+        ],
+        "display_order": 8,
+        "prerequisites": [
+          "cs-http"
+        ]
+      },
+      {
+        "slug": "cs-auth-security",
+        "title": "Authentication and security basics",
+        "description": "Password hashing, sessions vs JWTs, OAuth overview, and OWASP essentials.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "AuthN vs AuthZ",
+          "Hashing & salting",
+          "Sessions, JWT & OAuth",
+          "XSS, CSRF & SQLi"
+        ],
+        "display_order": 9,
+        "prerequisites": [
+          "cs-http"
+        ]
+      },
+      {
+        "slug": "cs-swe",
+        "title": "Software engineering fundamentals",
+        "description": "Readable code, modularity, agile collaboration, code reviews, and documentation.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Clean code principles",
+          "Unit vs integration tests",
+          "SDLC & agile basics",
+          "Writing clear PRs"
+        ],
+        "display_order": 10,
+        "prerequisites": []
+      }
+    ]
+  },
+  {
+    "slug": "system-design",
+    "number_label": "05",
+    "title": "System design and backend engineering",
+    "short_title": "System design",
+    "theme_id": "lavender",
+    "topics": [
+      {
+        "slug": "sd-client-server",
+        "title": "Client-server architecture",
+        "description": "Draw clear boundaries between frontend, API gateway, services, and data stores.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 5,
+        "default_subtopics": [
+          "Request lifecycle",
+          "Stateless servers",
+          "Monolith vs modular monolith",
+          "Architecture sketches"
+        ],
+        "display_order": 1,
+        "prerequisites": []
+      },
+      {
+        "slug": "sd-api-design",
+        "title": "API design",
+        "description": "Versioning, rate limiting, idempotency keys, and contract-first FastAPI/REST schemas.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Request/response contracts",
+          "Rate limiting & retries",
+          "Idempotency",
+          "Backward compatibility"
+        ],
+        "display_order": 2,
+        "prerequisites": []
+      },
+      {
+        "slug": "sd-caching",
+        "title": "Databases and caching",
+        "description": "Replication, sharding basics, Redis caching patterns, and cache invalidation.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Read replicas",
+          "Cache-aside pattern",
+          "TTL & invalidation",
+          "CDN basics"
+        ],
+        "display_order": 3,
+        "prerequisites": []
+      },
+      {
+        "slug": "sd-load-balancing",
+        "title": "Load balancing",
+        "description": "Distribute traffic reliably with health checks, L4/L7 balancing, and horizontal scaling.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 5,
+        "default_subtopics": [
+          "Round-robin & least-conn",
+          "Reverse proxies",
+          "Health checks",
+          "Sticky vs stateless"
+        ],
+        "display_order": 4,
+        "prerequisites": []
+      },
+      {
+        "slug": "sd-scalability",
+        "title": "Scalability and reliability",
+        "description": "Reason about bottlenecks, SLOs, graceful degradation, and back-of-envelope estimates.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "Vertical vs horizontal",
+          "SLIs/SLOs & uptime",
+          "Circuit breakers & backoff",
+          "Capacity math"
+        ],
+        "display_order": 5,
+        "prerequisites": [
+          "sd-caching",
+          "sd-load-balancing"
+        ]
+      },
+      {
+        "slug": "sd-queues",
+        "title": "Message queues",
+        "description": "Decouple slow work with background jobs, pub/sub, retries, and dead-letter queues.",
+        "tier": "advanced",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Sync vs async work",
+          "Queues vs pub/sub",
+          "Retries & DLQ",
+          "Idempotent consumers"
+        ],
+        "display_order": 6,
+        "prerequisites": []
+      },
+      {
+        "slug": "sd-microservices",
+        "title": "Microservices fundamentals",
+        "description": "Know when microservices help — and when a clean modular monolith is far smarter.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 9,
+        "default_subtopics": [
+          "Service boundaries",
+          "REST vs gRPC intro",
+          "Distributed tracing",
+          "Data consistency"
+        ],
+        "display_order": 7,
+        "prerequisites": [
+          "sd-queues",
+          "sd-scalability"
+        ]
+      },
+      {
+        "slug": "sd-auth",
+        "title": "Authentication and authorization",
+        "description": "RBAC, token rotation, row-level security (Supabase), and secret hygiene.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "RBAC & permissions",
+          "JWT refresh flows",
+          "Row-level security",
+          "API key management"
+        ],
+        "display_order": 8,
+        "prerequisites": []
+      },
+      {
+        "slug": "sd-testing",
+        "title": "Testing and debugging",
+        "description": "Pytest fixtures, integration tests, structured logs, and systematic root-cause debugging.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Unit & API tests",
+          "Mocking external calls",
+          "Debugging methodology",
+          "Error boundaries"
+        ],
+        "display_order": 9,
+        "prerequisites": []
+      },
+      {
+        "slug": "sd-backend-arch",
+        "title": "Backend project architecture",
+        "description": "Clean layers: routers, services, schemas, ORM models, migrations, and environment config.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 14,
+        "default_subtopics": [
+          "Layered folder design",
+          "Dependency injection",
+          "Config & migrations",
+          "Production checklist"
+        ],
+        "display_order": 10,
+        "prerequisites": [
+          "sd-api-design",
+          "sd-testing"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cloud-devops",
+    "number_label": "06",
+    "title": "Cloud and DevOps",
+    "short_title": "Cloud & DevOps",
+    "theme_id": "teal",
+    "topics": [
+      {
+        "slug": "cd-cloud-basics",
+        "title": "Cloud computing fundamentals",
+        "description": "IaaS/PaaS/SaaS, regions, availability zones, managed DBs, and cost awareness.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 5,
+        "default_subtopics": [
+          "Service models (IaaS / PaaS / SaaS)",
+          "Regions & availability zones",
+          "Compute vs serverless",
+          "Free-tier & cost basics"
+        ],
+        "display_order": 1,
+        "prerequisites": []
+      },
+      {
+        "slug": "cd-cli",
+        "title": "Linux command line",
+        "description": "Everyday server debugging: SSH, systemd basics, curl, ports, logs, and env files.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Files, permissions & pipes",
+          "SSH & remote files",
+          "Ports, curl & processes",
+          "Env vars & shell scripts"
+        ],
+        "display_order": 2,
+        "prerequisites": []
+      },
+      {
+        "slug": "cd-docker",
+        "title": "Docker",
+        "description": "Write clean Dockerfiles, multi-stage builds, volumes, networks, and Docker Compose.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 9,
+        "default_subtopics": [
+          "Images & containers",
+          "Dockerfile best practices",
+          "Volumes & networking",
+          "Docker Compose"
+        ],
+        "display_order": 3,
+        "prerequisites": [
+          "cd-cli"
+        ]
+      },
+      {
+        "slug": "cd-cicd",
+        "title": "CI/CD",
+        "description": "Automate linting, builds, tests, and safe deploys using GitHub Actions.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Workflow YAML basics",
+          "Test & build gates",
+          "Secrets management",
+          "Preview deploys"
+        ],
+        "display_order": 4,
+        "prerequisites": [
+          "cd-docker"
+        ]
+      },
+      {
+        "slug": "cd-providers",
+        "title": "AWS, Azure or GCP fundamentals",
+        "description": "Get fluent with core compute, object storage, IAM, and managed database services on one cloud.",
+        "tier": "job-ready",
+        "level": "beginner",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "IAM users, roles & policies",
+          "Object storage (S3 / GCS)",
+          "Compute & app hosting",
+          "Managed PostgreSQL"
+        ],
+        "display_order": 5,
+        "prerequisites": [
+          "cd-cloud-basics"
+        ]
+      },
+      {
+        "slug": "cd-deployment",
+        "title": "Deployment",
+        "description": "Ship frontends (Vercel) and backends (Render) cleanly with HTTPS, CORS, and rollbacks.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Env vars & build settings",
+          "Domains, DNS & TLS",
+          "Zero-downtime basics",
+          "Rollback checklist"
+        ],
+        "display_order": 6,
+        "prerequisites": []
+      },
+      {
+        "slug": "cd-security",
+        "title": "Cloud security",
+        "description": "Least-privilege IAM, private networking, secret scanning, and dependency updates.",
+        "tier": "advanced",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Least privilege access",
+          "Secrets rotation",
+          "Network rules & CORS",
+          "Dependency audits"
+        ],
+        "display_order": 7,
+        "prerequisites": [
+          "cd-providers"
+        ]
+      },
+      {
+        "slug": "cd-monitoring",
+        "title": "Monitoring and logging",
+        "description": "Know when things break before users do with structured logs, metrics, and alerts.",
+        "tier": "advanced",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Structured JSON logs",
+          "Health endpoints",
+          "Key metrics & dashboards",
+          "Alert basics"
+        ],
+        "display_order": 8,
+        "prerequisites": []
+      },
+      {
+        "slug": "cd-k8s",
+        "title": "Basic Kubernetes concepts",
+        "description": "Understand pods, deployments, services, config maps, and why teams orchestrate containers.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 12,
+        "default_subtopics": [
+          "Cluster architecture",
+          "Pods & deployments",
+          "Services & ingress",
+          "ConfigMaps & secrets"
+        ],
+        "display_order": 9,
+        "prerequisites": [
+          "cd-docker"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ai-engineering",
+    "number_label": "07",
+    "title": "AI and modern AI engineering",
+    "short_title": "AI Engineering",
+    "theme_id": "teal",
+    "topics": [
+      {
+        "slug": "ai-ml-basics",
+        "title": "AI and machine learning fundamentals",
+        "description": "Supervised vs unsupervised learning, train/val/test splits, overfitting, and key metrics.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "ML problem framing",
+          "Bias-variance trade-off",
+          "Validation splits",
+          "Evaluation metrics"
+        ],
+        "display_order": 1,
+        "prerequisites": []
+      },
+      {
+        "slug": "ai-python",
+        "title": "Python for AI",
+        "description": "Virtual envs, notebooks, typing, Pydantic schemas, and clean async API scripts.",
+        "tier": "core",
+        "level": "beginner",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "uv / venv workflows",
+          "Jupyter notebooks",
+          "Pydantic structured data",
+          "Async HTTP calls"
+        ],
+        "display_order": 2,
+        "prerequisites": []
+      },
+      {
+        "slug": "ai-numpy-pandas",
+        "title": "NumPy and Pandas",
+        "description": "Vectorized arrays, dataframes, missing-value cleaning, grouping, and exploratory analysis.",
+        "tier": "job-ready",
+        "level": "beginner",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "NumPy broadcasting",
+          "DataFrame filtering",
+          "Joins & groupby",
+          "Data cleaning habits"
+        ],
+        "display_order": 3,
+        "prerequisites": [
+          "ai-python"
+        ]
+      },
+      {
+        "slug": "ai-stats-math",
+        "title": "Statistics and essential mathematics",
+        "description": "Probability, distributions, hypothesis intuition, vectors, dot products, and gradients.",
+        "tier": "core",
+        "level": "intermediate",
+        "estimated_hours": 16,
+        "default_subtopics": [
+          "Descriptive stats & Bayes",
+          "Distributions & p-values",
+          "Vectors & cosine similarity",
+          "Derivative intuition"
+        ],
+        "display_order": 4,
+        "prerequisites": []
+      },
+      {
+        "slug": "ai-neural-nets",
+        "title": "Neural networks and deep learning basics",
+        "description": "Perceptrons, activations, loss functions, backpropagation, and PyTorch intuition.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 14,
+        "default_subtopics": [
+          "Forward & backprop",
+          "Optimizers & LR",
+          "Regularization",
+          "Small PyTorch loop"
+        ],
+        "display_order": 5,
+        "prerequisites": [
+          "ai-stats-math",
+          "ai-numpy-pandas"
+        ]
+      },
+      {
+        "slug": "ai-transformers",
+        "title": "Transformers and how LLMs work",
+        "description": "Tokenization, attention, positional signals, pretraining, alignment, and decoding parameters.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 12,
+        "default_subtopics": [
+          "Tokens & context windows",
+          "Self-attention intuition",
+          "Temperature & top-p",
+          "Pretrain vs RLHF"
+        ],
+        "display_order": 6,
+        "prerequisites": [
+          "ai-neural-nets"
+        ]
+      },
+      {
+        "slug": "ai-prompt-context",
+        "title": "Prompt engineering and context engineering",
+        "description": "Design clear instructions, few-shot examples, structured outputs, and focused context.",
+        "tier": "job-ready",
+        "level": "beginner",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "System prompts & roles",
+          "Structured JSON outputs",
+          "Few-shot & grounding",
+          "Context budget design"
+        ],
+        "display_order": 7,
+        "prerequisites": []
+      },
+      {
+        "slug": "ai-llm-apis",
+        "title": "Working with LLM APIs",
+        "description": "Streaming, structured schemas, retries, token accounting, latency, and cost control.",
+        "tier": "job-ready",
+        "level": "beginner",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Streaming responses",
+          "Tool/JSON schemas",
+          "Timeouts & fallback models",
+          "Cost estimation"
+        ],
+        "display_order": 8,
+        "prerequisites": [
+          "ai-python",
+          "ai-prompt-context"
+        ]
+      },
+      {
+        "slug": "ai-embeddings",
+        "title": "Embeddings and semantic search",
+        "description": "Turn text into meaning vectors and retrieve relevant passages with cosine similarity.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Dense embeddings",
+          "Cosine vs dot similarity",
+          "Hybrid keyword + semantic",
+          "Embedding model choice"
+        ],
+        "display_order": 9,
+        "prerequisites": [
+          "ai-stats-math",
+          "ai-llm-apis"
+        ]
+      },
+      {
+        "slug": "ai-vector-dbs",
+        "title": "Vector databases",
+        "description": "Store, filter, and index embeddings with pgvector (Postgres) and dedicated vector stores.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "ANN indexing intuition (HNSW)",
+          "Metadata filtering",
+          "pgvector in Postgres",
+          "Upserts & namespaces"
+        ],
+        "display_order": 10,
+        "prerequisites": [
+          "ai-embeddings"
+        ]
+      },
+      {
+        "slug": "ai-rag",
+        "title": "RAG pipelines",
+        "description": "Connect ingestion, retrieval, reranking, grounded generation, and source citations.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 12,
+        "default_subtopics": [
+          "Document ingestion",
+          "Retrieval + prompt assembly",
+          "Inline citations",
+          "Fallback when unsure"
+        ],
+        "display_order": 11,
+        "prerequisites": [
+          "ai-vector-dbs"
+        ]
+      },
+      {
+        "slug": "ai-chunking",
+        "title": "Chunking and retrieval strategies",
+        "description": "Improve answer quality with structure-aware chunking, query rewriting, and rerankers.",
+        "tier": "advanced",
+        "level": "intermediate",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Overlap & semantic splits",
+          "Parent-child retrieval",
+          "Query expansion",
+          "Cross-encoder reranking"
+        ],
+        "display_order": 12,
+        "prerequisites": [
+          "ai-rag"
+        ]
+      },
+      {
+        "slug": "ai-rag-eval",
+        "title": "RAG evaluation",
+        "description": "Measure faithfulness, answer relevance, and recall@K on a real golden dataset.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 7,
+        "default_subtopics": [
+          "Golden test sets",
+          "Recall & precision@K",
+          "Groundedness checks",
+          "Regression tracking"
+        ],
+        "display_order": 13,
+        "prerequisites": [
+          "ai-rag"
+        ]
+      },
+      {
+        "slug": "ai-finetuning",
+        "title": "Fine-tuning fundamentals and LoRA",
+        "description": "Know when prompting/RAG beats fine-tuning, and how LoRA adapts weights efficiently.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 12,
+        "default_subtopics": [
+          "Dataset curation",
+          "Prompting vs RAG vs FT",
+          "PEFT & LoRA intuition",
+          "Eval before shipping"
+        ],
+        "display_order": 14,
+        "prerequisites": [
+          "ai-transformers"
+        ]
+      },
+      {
+        "slug": "ai-agents",
+        "title": "AI agents and tool calling",
+        "description": "Build bounded loops where LLMs call safe typed functions with clear stop conditions.",
+        "tier": "advanced",
+        "level": "intermediate",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "Tool schemas & validation",
+          "Planning & reflection",
+          "Memory scopes",
+          "Human-in-the-loop"
+        ],
+        "display_order": 15,
+        "prerequisites": [
+          "ai-llm-apis"
+        ]
+      },
+      {
+        "slug": "ai-agent-frameworks",
+        "title": "Agent frameworks and orchestration",
+        "description": "Compare plain code loops vs graph workflows, state persistence, and multi-step routing.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "Workflow graphs vs loops",
+          "Checkpoints & retries",
+          "Handoffs & guardrails",
+          "Keeping it simple"
+        ],
+        "display_order": 16,
+        "prerequisites": [
+          "ai-agents"
+        ]
+      },
+      {
+        "slug": "ai-mcp",
+        "title": "MCP fundamentals",
+        "description": "Connect models cleanly to external tools and context via Model Context Protocol servers.",
+        "tier": "advanced",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Hosts, clients & servers",
+          "Tools, resources & prompts",
+          "Permission boundaries",
+          "Build a tiny MCP tool"
+        ],
+        "display_order": 17,
+        "prerequisites": [
+          "ai-agents"
+        ]
+      },
+      {
+        "slug": "ai-multimodal",
+        "title": "Multimodal AI",
+        "description": "Work with vision, audio, OCR/PDF parsing, and combined text-image workflows.",
+        "tier": "advanced",
+        "level": "intermediate",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Vision-language inputs",
+          "Document/layout parsing",
+          "Audio transcription",
+          "Multimodal UX ideas"
+        ],
+        "display_order": 18,
+        "prerequisites": [
+          "ai-llm-apis"
+        ]
+      },
+      {
+        "slug": "ai-eval-obs",
+        "title": "AI application evaluation and observability",
+        "description": "Trace prompts, latency, token spend, user feedback, and automated quality checks.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 8,
+        "default_subtopics": [
+          "Trace logging",
+          "LLM-as-judge caveats",
+          "Latency & cost tracking",
+          "Offline vs online evals"
+        ],
+        "display_order": 19,
+        "prerequisites": [
+          "ai-llm-apis"
+        ]
+      },
+      {
+        "slug": "ai-safety",
+        "title": "AI safety, security and prompt injection",
+        "description": "Protect tools and private data against prompt injection, leaks, and unsafe actions.",
+        "tier": "job-ready",
+        "level": "intermediate",
+        "estimated_hours": 6,
+        "default_subtopics": [
+          "Indirect prompt injection",
+          "Least-privilege tools",
+          "PII & secret redaction",
+          "Output verification"
+        ],
+        "display_order": 20,
+        "prerequisites": [
+          "ai-llm-apis"
+        ]
+      },
+      {
+        "slug": "ai-deploy",
+        "title": "Deploying AI applications",
+        "description": "Ship fast, resilient AI features with rate limits, caching, streaming UX, and fallbacks.",
+        "tier": "advanced",
+        "level": "advanced",
+        "estimated_hours": 10,
+        "default_subtopics": [
+          "Rate & spend limits",
+          "Streaming API endpoints",
+          "Async job queues",
+          "Graceful fallbacks"
+        ],
+        "display_order": 21,
+        "prerequisites": [
+          "ai-rag",
+          "ai-safety"
+        ]
+      }
+    ]
+  }
+]
