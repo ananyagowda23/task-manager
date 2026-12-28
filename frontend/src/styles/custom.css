@@ -42,12 +42,12 @@
   --glass-shadow-hover:
     0 24px 46px rgba(74, 42, 60, 0.15),
     0 6px 16px rgba(74, 42, 60, 0.08);
-  /* Layered curved reflection: bright upper-left pocket + subtle diagonal streak + lower catchlight */
+  /* Layered curved reflection: bright upper-left pocket + subtle diagonal streak */
   --glass-sheen:
-    radial-gradient(ellipse 68% 48% at 14% 0%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 68% 48% at 14% 0%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 68%),
     linear-gradient(
       128deg,
-      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.32) 0%,
       rgba(255, 255, 255, 0.08) 26%,
       rgba(255, 255, 255, 0) 48%,
       rgba(255, 255, 255, 0.14) 72%,
@@ -328,6 +328,7 @@
 
 .room-card {
   position: relative;
+  isolation: isolate;
   border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -338,16 +339,16 @@
     border-color 0.24s ease;
 }
 
-/* Soft curved glass reflection — purely decorative, never blocks clicks/inputs/text */
+/* Soft curved glass reflection sits cleanly ON the glass surface, BEHIND all text & controls */
 .room-card::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
   background: var(--glass-sheen);
-  opacity: 0.92;
+  opacity: 0.9;
   pointer-events: none;
-  z-index: 1;
+  z-index: -1;
   transition: opacity 0.28s var(--ease-expo);
 }
 
