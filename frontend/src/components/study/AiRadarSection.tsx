@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { syncApi } from '../../lib/syncService';
 import {
   AI_RADAR_CATEGORIES,
   type AiRadarCategory,
@@ -65,10 +66,49 @@ export function AiRadarSection({
   const [url, setUrl] = useState('');
   const [category, setCategory] = useState<AiRadarCategory>('Models');
 
+  const [liveItems, setLiveItems] = useState<AiRadarItem[]>([]);
+  const [liveSources, setLiveSources] = useState<string[]>([]);
+  const [liveUpdatedAt, setLiveUpdatedAt] = useState<string | null>(null);
+  const [liveLoading, setLiveLoading] = useState(false);
+  const [liveError, setLiveError] = useState<string | null>(null);
+
+  const loadLiveNews = useCallback(async (forceRefresh = false) => {
+    setLiveLoading(true);
+    setLiveError(null);
+    try {
+      const res = await syncApi.getLiveTechNews(18, forceRefresh);
+      setLiveItems(
+        res.items.map((item) => ({
+          id: item.id,
+          headline: item.headline,
+          summary: item.summary,
+          source: item.source,
+          url: item.url,
+          publishedAt: item.published_at,
+          category: item.category,
+          isUserSaved: false,
+        })),
+      );
+      setLiveSources(res.sources);
+      setLiveUpdatedAt(res.updated_at);
+    } catch {
+      setLiveError('Could not load live updates right now. Select Retry to try again.');
+    } finally {
+      setLiveLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadLiveNews(false);
+  }, [loadLiveNews]);
+
+  const combinedItems = [...items, ...liveItems.filter((li) => !items.some((u) => u.url === li.url))];
+  const effectiveUpdatedAt = liveUpdatedAt ?? lastUpdatedAt;
+
   const filteredItems =
     selectedCategory === 'All'
-      ? items
-      : items.filter((item) => item.category === selectedCategory);
+      ? combinedItems
+      : combinedItems.filter((item) => item.category === selectedCategory);
 
   const handleSave = (e: FormEvent) => {
     e.preventDefault();
@@ -97,29 +137,43 @@ export function AiRadarSection({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#3B5E86]">
               <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#5A8FD1]" />
-              AI Radar · Stay updated
+              AI &amp; Tech Radar · Live
             </span>
             <span className="rounded-full bg-white/85 border border-[#D4E1F2] px-2.5 py-[2px] text-[11.5px] font-semibold text-[#556B84]">
-              {lastUpdatedAt
-                ? `Last updated: ${formatPublishedDate(lastUpdatedAt)}`
-                : 'Last updated: Not synced yet'}
+              {liveLoading
+                ? 'Refreshing feed…'
+                : effectiveUpdatedAt
+                  ? `Updated: ${formatPublishedDate(effectiveUpdatedAt)}`
+                  : 'Not synced yet'}
             </span>
           </div>
           <h2 className="font-serif-editorial m-0 text-[32px] font-bold text-[#141414] leading-tight">
-            What’s new in AI
+            What’s new in AI &amp; tech
           </h2>
-          <p className="m-0 text-[13.5px] text-[#536275] max-w-[66ch]">
-            Clean, data-driven feed ready for curated RSS/API connections once the backend is hooked up. Zero fabricated headlines.
+          <p className="m-0 text-[13.5px] text-[#435366] max-w-[68ch]">
+            {liveSources.length > 0
+              ? `Real-time headlines from ${liveSources.join(', ')}.`
+              : 'Live updates from OpenAI News, TechCrunch AI, The Verge AI, and Hacker News.'}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowAddForm((v) => !v)}
-          className="rounded-full bg-[#141414] hover:bg-[#3A5F8A] text-white border-0 px-4 py-2 text-[12.5px] font-bold cursor-pointer transition-colors whitespace-nowrap"
-        >
-          {showAddForm ? 'Close form' : '+ Save real link'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void loadLiveNews(true)}
+            disabled={liveLoading}
+            className="rounded-full bg-white/75 hover:bg-white border border-[#C6DAEE] px-3.5 py-2 text-[12.5px] font-bold text-[#244C79] cursor-pointer transition-colors disabled:opacity-60 whitespace-nowrap"
+          >
+            {liveLoading ? 'Refreshing…' : 'Refresh feed'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAddForm((v) => !v)}
+            className="rounded-full bg-[#141414] hover:bg-[#3A5F8A] text-white border-0 px-4 py-2 text-[12.5px] font-bold cursor-pointer transition-colors whitespace-nowrap"
+          >
+            {showAddForm ? 'Close form' : '+ Save link'}
+          </button>
+        </div>
       </div>
 
       {/* Category filters */}
@@ -221,9 +275,23 @@ export function AiRadarSection({
         )}
       </AnimatePresence>
 
+      {/* Inline Retry Notice if backend feed temporarily unreachable */}
+      {liveError && (
+        <div className="rounded-[16px] bg-white/70 border border-[#E6C5D5] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px] font-medium text-[#5A2940]">
+          <span>{liveError}</span>
+          <button
+            type="button"
+            onClick={() => void loadLiveNews(true)}
+            className="rounded-full bg-[#141414] text-white border-0 px-3 py-1 text-[11.5px] font-bold cursor-pointer"
+          >
+            Retry feed
+          </button>
+        </div>
+      )}
+
       {/* Graceful Empty State OR Live / Saved Items Grid */}
       {filteredItems.length === 0 ? (
-        <div className="rounded-[20px] bg-white/80 border border-dashed border-[#BED2EB] p-6 sm:p-7 space-y-4">
+        <div className="rounded-[20px] bg-white/65 border border-dashed border-[#BED2EB] p-6 sm:p-7 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="w-12 h-12 rounded-[16px] bg-[#EAF2FD] border border-[#C5DAF3] flex items-center justify-center shrink-0">
               <svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="#3B6BA6" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -236,19 +304,23 @@ export function AiRadarSection({
             </div>
             <div>
               <h3 className="font-serif-editorial m-0 text-[25px] font-bold text-[#1D3552]">
-                {items.length === 0
-                  ? 'Ready for live AI updates'
-                  : `No saved items in "${selectedCategory}" yet`}
+                {liveLoading
+                  ? 'Loading live AI & tech updates…'
+                  : combinedItems.length === 0
+                    ? 'No updates loaded yet'
+                    : `No items in "${selectedCategory}" right now`}
               </h3>
               <p className="m-0 mt-0.5 text-[13.5px] text-[#536478]">
-                {items.length === 0
-                  ? 'No live API or RSS feed is connected yet — so AI Radar stays honest and empty rather than showing invented news. You can bookmark real articles above anytime.'
-                  : 'Switch categories or save a real article link into this category.'}
+                {liveLoading
+                  ? 'Fetching real headlines from public AI & tech feeds.'
+                  : combinedItems.length === 0
+                    ? 'Select Refresh feed above (first wake on Render Free can take ~30s), or bookmark a link manually.'
+                    : 'Switch categories or save a real article link into this category.'}
               </p>
             </div>
           </div>
 
-          {items.length === 0 && (
+          {combinedItems.length === 0 && !liveLoading && (
             <div className="flex flex-wrap gap-2 pt-1">
               {FEED_TOPICS.map((line) => (
                 <span
@@ -268,16 +340,21 @@ export function AiRadarSection({
             return (
               <article
                 key={item.id}
-                className="rounded-[20px] bg-white border border-[#DBE5F1] p-4 flex flex-col justify-between gap-2.5"
+                className="rounded-[20px] bg-white/72 border border-white/85 p-4 flex flex-col justify-between gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_14px_rgba(32,58,92,0.06)]"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="rounded-full px-2.5 py-0.5 text-[11px] font-bold border"
-                      style={{ backgroundColor: cat.bg, borderColor: cat.border, color: cat.color }}
-                    >
-                      {item.category}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold border"
+                        style={{ backgroundColor: cat.bg, borderColor: cat.border, color: cat.color }}
+                      >
+                        {item.category}
+                      </span>
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#5B728C]">
+                        {item.isUserSaved ? 'Saved' : 'Live'}
+                      </span>
+                    </div>
                     <div className="flex items-center gap-2 text-[11.5px] font-semibold text-[#6F7E90]">
                       <span>{formatPublishedDate(item.publishedAt)}</span>
                       {item.isUserSaved && (

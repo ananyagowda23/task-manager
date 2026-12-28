@@ -285,7 +285,31 @@ export interface BackendMochiInventoryItem {
   acquired_at: string;
 }
 
+export interface BackendTechNewsItem {
+  id: string;
+  headline: string;
+  summary: string;
+  source: string;
+  url: string;
+  published_at: string;
+  category: 'Models' | 'Tools' | 'Research' | 'Industry' | 'Developer Skills';
+}
+
+export interface BackendTechNewsResponse {
+  items: BackendTechNewsItem[];
+  sources: string[];
+  updated_at: string;
+}
+
 export const syncApi = {
+  // Public live AI & tech news feed (cached RSS/JSON on backend)
+  getLiveTechNews: (limit = 18, refresh = false) =>
+    apiRequest<BackendTechNewsResponse>(
+      `/api/v1/news/tech?limit=${limit}${refresh ? '&refresh=true' : ''}`,
+      {},
+      { requireAuth: false },
+    ),
+
   // Health (public)
   health: () => apiRequest<{ status: string }>('/api/health', {}, { requireAuth: false }),
   healthDb: () =>

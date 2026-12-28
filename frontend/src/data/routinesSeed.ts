@@ -4,7 +4,6 @@ import type {
   HabitCompletion,
   Weekday,
 } from '../types/routines';
-import { addDays, getTodayIST } from '../utils/dateIST';
 
 const ALL_DAYS: Weekday[] = [0, 1, 2, 3, 4, 5, 6];
 
@@ -97,30 +96,9 @@ export function createSeedHabits(): Habit[] {
   ];
 }
 
-/**
- * Seeds the 6 prior days matching Main.html (5, 4, 7, 6, 8, 5 = 35 total, 6-day streak)
- * using date-specific completion records so history & streak work authentically.
- */
-export function createSeedCompletions(habits: Habit[]): HabitCompletion[] {
-  const today = getTodayIST();
-  const countsBack = [5, 8, 6, 7, 4, 5]; // -1 day .. -6 days
-  const records: HabitCompletion[] = [];
-
-  countsBack.forEach((cnt, idx) => {
-    const dateStr = addDays(today, -(idx + 1));
-    habits.slice(0, cnt).forEach((habit) => {
-      records.push({
-        id: `seed-${dateStr}-${habit.id}`,
-        habitId: habit.id,
-        habitTitleSnapshot: habit.title,
-        habitCategorySnapshot: habit.category,
-        completedDate: dateStr,
-        completedAt: `${dateStr}T18:00:00+05:30`,
-      });
-    });
-  });
-
-  return records;
+/** Start fresh at zero historical completions on Day 1. */
+export function createSeedCompletions(_habits: Habit[]): HabitCompletion[] {
+  return [];
 }
 
 export function createSeedEveningTasks(): EveningTask[] {

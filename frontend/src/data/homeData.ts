@@ -28,23 +28,23 @@ export const WEEKLY_HISTORY = [
   { label: 'Thu', count: 5, x: 330, y: 55 },
 ] as const;
 
-export const WEEKLY_BASE_THINGS = 35;
-export const WEEKLY_BASE_HOURS = 14;
+export const WEEKLY_BASE_THINGS = 0;
+export const WEEKLY_BASE_HOURS = 0;
 export const STREAK_THRESHOLD = 4;
 export const STREAK_MILESTONES = [7, 14, 30] as const;
 export const WATER_GOAL_GLASSES = 10;
 export const LITRES_PER_GLASS = 0.25;
-export const INITIAL_WATER_GLASSES = 3;
+export const INITIAL_WATER_GLASSES = 0;
 export const ALL_HABITS_BONUS_COINS = 20;
 export const HABIT_COIN_VALUE = 5;
 export const STUDY_GOAL_SECONDS = 25 * 60;
 export const STUDY_GOAL_BONUS_COINS = 10;
 
 export const ROADMAP_TOPICS = [
-  { name: 'SQL', pct: '60%' },
-  { name: 'Python', pct: '75%' },
-  { name: 'Statistics', pct: '40%' },
-  { name: 'System design', pct: '15%' },
+  { name: 'SQL', pct: '0%' },
+  { name: 'Python', pct: '0%' },
+  { name: 'Statistics', pct: '0%' },
+  { name: 'System design', pct: '0%' },
 ] as const;
 
 export const TONIGHT_REMINDERS = [
