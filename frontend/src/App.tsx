@@ -5,6 +5,7 @@ import { EXPO_EASE } from './components/motion/MotionPrimitives';
 import { AmbientDecor } from './components/AmbientDecor';
 import { ConfettiBurst } from './components/ConfettiBurst';
 import { DailyChecklistCard } from './components/DailyChecklistCard';
+import { FocusStreaksRow } from './components/FocusStreaksRow';
 import { EditorialHome } from './components/editorial/EditorialHome';
 import { FullscreenMenu } from './components/editorial/FullscreenMenu';
 import { IntroLoader } from './components/editorial/IntroLoader';
@@ -37,6 +38,7 @@ import {
   WATER_GOAL_GLASSES,
   WEEKLY_BASE_HOURS,
 } from './data/homeData';
+import { useFocusStreaks, type FocusStreakId } from './hooks/useFocusStreaks';
 import { useRoutines, type EveningTaskDraft, type HabitDraft } from './hooks/useRoutines';
 import { useStudyTimer, type StudySessionRecord } from './hooks/useStudyTimer';
 import type { EveningTask, Habit } from './types/routines';
@@ -138,6 +140,24 @@ function RoomShell() {
   const routines = useRoutines({
     onHabitComplete: handleRoutineHabitComplete,
     onEveningReminder: handleEveningReminder,
+  });
+
+  const handleFocusStreakComplete = useCallback(
+    (id: FocusStreakId, nextStreak: number) => {
+      const label = id === 'dsa' ? 'DSA' : 'Guitar';
+      const color = id === 'dsa' ? '#B6CBEA' : '#DCD0F7';
+      pushToast(
+        `${label} logged for today`,
+        `${nextStreak} ${nextStreak === 1 ? 'day' : 'days'} in a row`,
+        color,
+      );
+      say(`Nice ${label} session!`, 2800);
+    },
+    [pushToast, say],
+  );
+
+  const focusStreaks = useFocusStreaks({
+    onCompleteToday: handleFocusStreakComplete,
   });
 
   const [water, setWater] = useState<number>(INITIAL_WATER_GLASSES);
@@ -361,6 +381,14 @@ function RoomShell() {
                   }
                   weeklyChart={
                     <WeeklyLineChart series={routines.weeklySeries} todayTotal={todayTotal} />
+                  }
+                  focusStreaks={
+                    <FocusStreaksRow
+                      dsa={focusStreaks.dsa}
+                      guitar={focusStreaks.guitar}
+                      onToggleToday={focusStreaks.toggleToday}
+                      onToggleDate={focusStreaks.toggleDate}
+                    />
                   }
                   studyTimer={<StudyTimerCard {...studyCardProps} />}
                   waterTracker={<WaterTrackerCard water={water} onSetWater={handleSetWater} />}

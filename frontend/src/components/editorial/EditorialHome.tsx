@@ -51,6 +51,7 @@ interface EditorialHomeProps {
   studyTodayMin: number;
   streakCard: ReactNode;
   weeklyChart: ReactNode;
+  focusStreaks: ReactNode;
   studyTimer: ReactNode;
   waterTracker: ReactNode;
   checklist: ReactNode;
@@ -106,6 +107,7 @@ export function EditorialHome({
   studyTodayMin,
   streakCard,
   weeklyChart,
+  focusStreaks,
   studyTimer,
   waterTracker,
   checklist,
@@ -645,6 +647,8 @@ export function EditorialHome({
           {streakCard}
           {weeklyChart}
         </div>
+
+        {focusStreaks}
 
         <div className="flex flex-wrap gap-[16px]">
           {studyTimer}
