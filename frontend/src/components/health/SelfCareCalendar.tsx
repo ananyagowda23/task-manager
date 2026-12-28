@@ -97,7 +97,7 @@ export function SelfCareCalendar({ todayIST, getRecordsForDate }: SelfCareCalend
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -direction * 14 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif-editorial m-0 text-[28px] font-bold leading-none text-[#2B1F25] whitespace-nowrap"
+                className="font-serif-editorial m-0 text-[28px] font-bold leading-[1.18] text-[#1D1519] whitespace-nowrap"
               >
                 {MONTH_NAMES[viewMonth]} {viewYear}
               </motion.h2>
