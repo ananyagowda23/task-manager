@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import type { FocusStreakId, FocusStreakSummary } from '../hooks/useFocusStreaks';
+import { formatPrettyDateIST, getTodayIST } from '../utils/dateIST';
 import { EXPO_EASE } from './motion/MotionPrimitives';
 
 interface FocusStreaksRowProps {
+  activeDate?: string;
   dsa: FocusStreakSummary;
   guitar: FocusStreakSummary;
   onToggleToday: (id: FocusStreakId) => void;
@@ -51,6 +53,8 @@ function GuitarIcon({ color }: { color: string }) {
 }
 
 interface SingleStreakCardProps {
+  targetDate: string;
+  isEditingPast: boolean;
   summary: FocusStreakSummary;
   title: string;
   subtitle: string;
@@ -61,11 +65,12 @@ interface SingleStreakCardProps {
   barBg: string;
   icon: 'dsa' | 'guitar';
   delay: number;
-  onToggleToday: (id: FocusStreakId) => void;
   onToggleDate: (id: FocusStreakId, dateStr: string) => void;
 }
 
 function SingleStreakCard({
+  targetDate,
+  isEditingPast,
   summary,
   title,
   subtitle,
@@ -76,10 +81,12 @@ function SingleStreakCard({
   barBg,
   icon,
   delay,
-  onToggleToday,
   onToggleDate,
 }: SingleStreakCardProps) {
   const unit = summary.currentStreak === 1 ? 'day' : 'days';
+  const targetDayEntry = summary.weekDays.find((d) => d.dateStr === targetDate);
+  const targetDone = targetDayEntry ? targetDayEntry.done : summary.doneToday;
+  const targetLabel = isEditingPast ? formatPrettyDateIST(targetDate) : 'today';
 
   return (
     <motion.section
@@ -113,11 +120,11 @@ function SingleStreakCard({
 
         <button
           type="button"
-          onClick={() => onToggleToday(summary.id)}
-          aria-pressed={summary.doneToday}
+          onClick={() => onToggleDate(summary.id, targetDate)}
+          aria-pressed={targetDone}
           className="rounded-full px-3.5 py-2 text-[12px] font-bold tracking-[0.02em] border transition-colors cursor-pointer whitespace-nowrap shrink-0"
           style={
-            summary.doneToday
+            targetDone
               ? {
                   backgroundColor: accent,
                   borderColor: accent,
@@ -130,7 +137,7 @@ function SingleStreakCard({
                 }
           }
         >
-          {summary.doneToday ? 'Done today ✓' : 'Mark today'}
+          {targetDone ? `Done ${targetLabel} ✓` : `Mark ${targetLabel}`}
         </button>
       </div>
 
@@ -166,11 +173,12 @@ function SingleStreakCard({
             className="rounded-[12px] py-2 px-1 flex flex-col items-center gap-1 border cursor-pointer transition-transform hover:-translate-y-0.5 active:scale-95"
             style={{
               backgroundColor: day.done ? accent : 'rgba(255, 255, 255, 0.56)',
-              borderColor: day.isToday
-                ? ink
-                : day.done
-                  ? accent
-                  : 'rgba(255, 255, 255, 0.85)',
+              borderColor:
+                day.dateStr === targetDate
+                  ? ink
+                  : day.done
+                    ? accent
+                    : 'rgba(255, 255, 255, 0.85)',
               color: day.done ? '#FFFDF8' : ink,
             }}
           >
@@ -213,14 +221,20 @@ function SingleStreakCard({
 }
 
 export function FocusStreaksRow({
+  activeDate,
   dsa,
   guitar,
-  onToggleToday,
   onToggleDate,
 }: FocusStreaksRowProps) {
+  const todayIST = getTodayIST();
+  const targetDate = activeDate ?? todayIST;
+  const isEditingPast = targetDate !== todayIST;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-[16px] w-full">
       <SingleStreakCard
+        targetDate={targetDate}
+        isEditingPast={isEditingPast}
         summary={dsa}
         title="DSA"
         subtitle="Data Structures & Algorithms"
@@ -231,10 +245,11 @@ export function FocusStreaksRow({
         barBg="rgba(255, 255, 255, 0.58)"
         icon="dsa"
         delay={0.08}
-        onToggleToday={onToggleToday}
         onToggleDate={onToggleDate}
       />
       <SingleStreakCard
+        targetDate={targetDate}
+        isEditingPast={isEditingPast}
         summary={guitar}
         title="Guitar"
         subtitle="Daily practice"
@@ -245,7 +260,6 @@ export function FocusStreaksRow({
         barBg="rgba(255, 255, 255, 0.58)"
         icon="guitar"
         delay={0.14}
-        onToggleToday={onToggleToday}
         onToggleDate={onToggleDate}
       />
     </div>

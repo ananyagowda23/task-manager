@@ -49,6 +49,7 @@ interface EditorialHomeProps {
   weekHours: string;
   coins: number;
   studyTodayMin: number;
+  activeDateBar: ReactNode;
   streakCard: ReactNode;
   weeklyChart: ReactNode;
   focusStreaks: ReactNode;
@@ -105,6 +106,7 @@ export function EditorialHome({
   weekHours,
   coins,
   studyTodayMin,
+  activeDateBar,
   streakCard,
   weeklyChart,
   focusStreaks,
@@ -642,6 +644,8 @@ export function EditorialHome({
             <WordReveal text="Small steps, real progress" inView stagger={0.05} />
           </h2>
         </div>
+
+        {activeDateBar}
 
         <div className="flex flex-wrap gap-[16px]">
           {streakCard}

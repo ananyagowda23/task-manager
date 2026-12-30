@@ -849,12 +849,78 @@ export function useRoutines(options: UseRoutinesOptions = {}) {
     return Array.from(new Set([...days, ...extra])).sort((a, b) => b.localeCompare(a));
   }, [data.habitCompletions]);
 
+  const getScheduledHabitsForDate = useCallback(
+    (dateStr: string) => {
+      const wd = getWeekdayForDate(dateStr);
+      return allNonDeletedHabits.filter(
+        (h) => h.isActive && isScheduledOnDay(h.repeatDays, wd),
+      );
+    },
+    [allNonDeletedHabits],
+  );
+
+  const getHabitStatsForDate = useCallback(
+    (dateStr: string) => {
+      const scheduled = getScheduledHabitsForDate(dateStr);
+      const completedIds = new Set(
+        data.habitCompletions
+          .filter((c) => c.completedDate === dateStr)
+          .map((c) => c.habitId),
+      );
+      const total = scheduled.length;
+      const completed = scheduled.filter((h) => completedIds.has(h.id)).length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      return { total, completed, pct, completedIds };
+    },
+    [data.habitCompletions, getScheduledHabitsForDate],
+  );
+
+  const getEveningTasksForDate = useCallback(
+    (dateStr: string) => {
+      const wd = getWeekdayForDate(dateStr);
+      return allEveningTasks.filter(
+        (t) => t.isActive && isScheduledOnDay(t.repeatDays, wd),
+      );
+    },
+    [allEveningTasks],
+  );
+
+  const getEveningCompletedIdsForDate = useCallback(
+    (dateStr: string) =>
+      new Set(
+        data.eveningCompletions
+          .filter((c) => c.completedDate === dateStr)
+          .map((c) => c.taskId),
+      ),
+    [data.eveningCompletions],
+  );
+
+  const getEveningStatsForDate = useCallback(
+    (dateStr: string) => {
+      const tasks = getEveningTasksForDate(dateStr);
+      const completedIds = getEveningCompletedIdsForDate(dateStr);
+      const total = tasks.length;
+      const completed = tasks.filter((t) => completedIds.has(t.id)).length;
+      const nowMin = getCurrentMinutesIST();
+      const upcoming =
+        dateStr === todayIST
+          ? tasks.filter(
+              (t) => !completedIds.has(t.id) && timeToMinutes(t.scheduledTime) >= nowMin,
+            ).length
+          : 0;
+      return { total, completed, pending: total - completed, upcoming };
+    },
+    [getEveningCompletedIdsForDate, getEveningTasksForDate, todayIST],
+  );
+
   return {
     todayIST,
     allHabits: allNonDeletedHabits,
     todayScheduledHabits,
     habitCompletions: data.habitCompletions,
     completedHabitIdsForDate,
+    getScheduledHabitsForDate,
+    getHabitStatsForDate,
     getHistoryForDate,
     availableHistoryDates,
     addHabit,
@@ -867,6 +933,9 @@ export function useRoutines(options: UseRoutinesOptions = {}) {
     todayEveningTasks,
     todayEveningCompletedIds,
     eveningStats,
+    getEveningTasksForDate,
+    getEveningCompletedIdsForDate,
+    getEveningStatsForDate,
     addEveningTask,
     updateEveningTask,
     deleteEveningTask,

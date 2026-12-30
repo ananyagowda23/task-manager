@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { ActiveDateBar } from './components/ActiveDateBar';
 import { AuthModal } from './components/AuthModal';
 import { EXPO_EASE } from './components/motion/MotionPrimitives';
 import { AmbientDecor } from './components/AmbientDecor';
@@ -42,7 +43,28 @@ import { useFocusStreaks, type FocusStreakId } from './hooks/useFocusStreaks';
 import { useRoutines, type EveningTaskDraft, type HabitDraft } from './hooks/useRoutines';
 import { useStudyTimer, type StudySessionRecord } from './hooks/useStudyTimer';
 import type { EveningTask, Habit } from './types/routines';
-import { formatTime12h } from './utils/dateIST';
+import { formatPrettyDateIST, formatTime12h, getTodayIST } from './utils/dateIST';
+
+const WATER_STORAGE_KEY = 'ananyas-room-water-v1';
+
+function loadWaterByDate(): Record<string, number> {
+  try {
+    const raw = window.localStorage.getItem(WATER_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const out: Record<string, number> = {};
+    if (parsed && typeof parsed === 'object') {
+      for (const [k, v] of Object.entries(parsed)) {
+        if (typeof v === 'number' && Number.isFinite(v)) {
+          out[k] = Math.max(0, Math.min(WATER_GOAL_GLASSES, Math.round(v)));
+        }
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
 
 function RoomShell() {
   const {
@@ -160,22 +182,35 @@ function RoomShell() {
     onCompleteToday: handleFocusStreakComplete,
   });
 
-  const [water, setWater] = useState<number>(INITIAL_WATER_GLASSES);
-  const { user, syncStatus } = useAuth();
-  const waterEntryIdsRef = useRef<string[]>([]);
-  const waterRef = useRef<number>(INITIAL_WATER_GLASSES);
-  waterRef.current = water;
+  const [activeDate, setActiveDate] = useState<string>(() => getTodayIST());
+  const isEditingPastDate = activeDate !== routines.todayIST;
 
-  // Pull real water entries from Supabase PostgreSQL whenever signed in & connected
+  const [waterByDate, setWaterByDate] = useState<Record<string, number>>(loadWaterByDate);
+  const water = waterByDate[activeDate] ?? INITIAL_WATER_GLASSES;
+  const { user, syncStatus } = useAuth();
+  const waterEntryIdsByDateRef = useRef<Record<string, string[]>>({});
+  const waterByDateRef = useRef<Record<string, number>>(waterByDate);
+  waterByDateRef.current = waterByDate;
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(WATER_STORAGE_KEY, JSON.stringify(waterByDate));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [waterByDate]);
+
+  // Pull real water entries for activeDate from Supabase PostgreSQL whenever signed in & date changes
   useEffect(() => {
     if (!user || syncStatus !== 'connected') return;
     let active = true;
     syncApi
-      .getWaterToday()
+      .getWaterToday(activeDate)
       .then((res) => {
         if (!active) return;
-        waterEntryIdsRef.current = res.entries.map((e) => e.id);
-        setWater(Math.min(WATER_GOAL_GLASSES, Math.round(res.total_ml / res.glass_size_ml)));
+        waterEntryIdsByDateRef.current[activeDate] = res.entries.map((e) => e.id);
+        const glasses = Math.min(WATER_GOAL_GLASSES, Math.round(res.total_ml / res.glass_size_ml));
+        setWaterByDate((prev) => ({ ...prev, [activeDate]: glasses }));
       })
       .catch(() => {
         // Keep local UI responsive if backend is temporarily unreachable
@@ -183,7 +218,7 @@ function RoomShell() {
     return () => {
       active = false;
     };
-  }, [user, syncStatus]);
+  }, [activeDate, user, syncStatus]);
   const [shopOpen, setShopOpen] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [loaderReady, setLoaderReady] = useState<boolean>(false);
@@ -217,7 +252,11 @@ function RoomShell() {
   }, [setCompletedHabitsCount, todayCompleted]);
 
   const weekHours = (WEEKLY_BASE_HOURS + studyTimer.todayStats.totalTodaySec / 3600).toFixed(1);
-  const todayCompletedIds = routines.completedHabitIdsForDate(routines.todayIST);
+  const activeHabitStats = routines.getHabitStatsForDate(activeDate);
+  const activeCompletedIds = activeHabitStats.completedIds;
+  const activeEveningTasks = routines.getEveningTasksForDate(activeDate);
+  const activeEveningCompletedIds = routines.getEveningCompletedIdsForDate(activeDate);
+  const activeEveningStats = routines.getEveningStatsForDate(activeDate);
 
   const studyCardProps = {
     mode: studyTimer.mode,
@@ -246,23 +285,27 @@ function RoomShell() {
 
   const handleSetWater = useCallback(
     (glasses: number) => {
-      const prev = waterRef.current;
-      setWater(glasses);
-      waterRef.current = glasses;
+      const targetDate = activeDate;
+      const prev = waterByDateRef.current[targetDate] ?? INITIAL_WATER_GLASSES;
+      setWaterByDate((map) => ({ ...map, [targetDate]: glasses }));
+      waterByDateRef.current = { ...waterByDateRef.current, [targetDate]: glasses };
       if (user && syncStatus === 'connected') {
         const delta = glasses - prev;
         if (delta > 0) {
           for (let i = 0; i < delta; i++) {
             syncApi
-              .addWaterEntry(250, routines.todayIST)
+              .addWaterEntry(250, targetDate)
               .then((entry) => {
-                waterEntryIdsRef.current = [entry.id, ...waterEntryIdsRef.current];
+                const list = waterEntryIdsByDateRef.current[targetDate] ?? [];
+                waterEntryIdsByDateRef.current[targetDate] = [entry.id, ...list];
               })
               .catch(() => {});
           }
         } else if (delta < 0) {
-          const count = Math.min(-delta, waterEntryIdsRef.current.length);
-          const toUndo = waterEntryIdsRef.current.splice(0, count);
+          const list = waterEntryIdsByDateRef.current[targetDate] ?? [];
+          const count = Math.min(-delta, list.length);
+          const toUndo = list.splice(0, count);
+          waterEntryIdsByDateRef.current[targetDate] = list;
           toUndo.forEach((eid) => {
             syncApi.undoWaterEntry(eid).catch(() => {});
           });
@@ -278,10 +321,14 @@ function RoomShell() {
           '#B6CBEA',
         );
       } else if (reached) {
-        pushToast('Hydration goal reached!', 'All 10 glasses filled.', '#B6CBEA');
+        pushToast(
+          'Hydration goal reached!',
+          `All 10 glasses logged for ${formatPrettyDateIST(targetDate)}.`,
+          '#B6CBEA',
+        );
       }
     },
-    [onWaterUpdated, pushToast, routines.todayIST, syncStatus, unlockAchievement, unlockedAchievements, user],
+    [activeDate, onWaterUpdated, pushToast, syncStatus, unlockAchievement, unlockedAchievements, user],
   );
 
   const handleSaveHabit = useCallback(
@@ -312,7 +359,7 @@ function RoomShell() {
         pushToast('Evening task updated', draft.title, draft.color);
       } else {
         routines.addEveningTask(draft);
-        pushToast('Added to Tonight!', `${formatTime12h(draft.scheduledTime)}: ${draft.title}`, draft.color);
+        pushToast('Added to Tonight', draft.title, draft.color);
       }
     },
     [editingTonight, pushToast, routines],
@@ -366,6 +413,13 @@ function RoomShell() {
                   weekHours={weekHours}
                   coins={coins}
                   studyTodayMin={Math.floor(studyTimer.todayStats.totalTodaySec / 60)}
+                  activeDateBar={
+                    <ActiveDateBar
+                      activeDate={activeDate}
+                      todayIST={routines.todayIST}
+                      onChangeDate={setActiveDate}
+                    />
+                  }
                   streakCard={
                     <StreakCard
                       streak={currentStreak}
@@ -384,6 +438,7 @@ function RoomShell() {
                   }
                   focusStreaks={
                     <FocusStreaksRow
+                      activeDate={activeDate}
                       dsa={focusStreaks.dsa}
                       guitar={focusStreaks.guitar}
                       onToggleToday={focusStreaks.toggleToday}
@@ -394,11 +449,12 @@ function RoomShell() {
                   waterTracker={<WaterTrackerCard water={water} onSetWater={handleSetWater} />}
                   checklist={
                     <DailyChecklistCard
+                      activeDate={activeDate}
                       allHabits={routines.allHabits}
-                      todayCompletedIds={todayCompletedIds}
-                      completionPct={completionPct}
-                      todayCompleted={todayCompleted}
-                      todayTotal={todayTotal}
+                      todayCompletedIds={activeCompletedIds}
+                      completionPct={activeHabitStats.pct}
+                      todayCompleted={activeHabitStats.completed}
+                      todayTotal={activeHabitStats.total}
                       availableHistoryDates={routines.availableHistoryDates}
                       getHistoryForDate={routines.getHistoryForDate}
                       onToggleHabit={routines.toggleHabitCompletion}
@@ -433,10 +489,11 @@ function RoomShell() {
                   }
                   tonightCard={
                     <TonightCard
-                      tasks={routines.todayEveningTasks}
-                      completedIds={routines.todayEveningCompletedIds}
-                      stats={routines.eveningStats}
-                      onToggleComplete={routines.toggleEveningCompletion}
+                      activeDate={activeDate}
+                      tasks={activeEveningTasks}
+                      completedIds={activeEveningCompletedIds}
+                      stats={activeEveningStats}
+                      onToggleComplete={(taskId) => routines.toggleEveningCompletion(taskId, activeDate)}
                       onToggleReminder={routines.toggleEveningReminder}
                       onAddClick={() => {
                         setEditingTonight(null);
@@ -532,6 +589,32 @@ function RoomShell() {
 
       <AuthModal />
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
+
+      {/* Subtle sticky pill reminding you whenever you're editing a past day */}
+      <AnimatePresence>
+        {isEditingPastDate && (
+          <motion.div
+            key="past-date-pill"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 18 }}
+            transition={{ duration: 0.24, ease: EXPO_EASE }}
+            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[110] rounded-full bg-[#141414] text-[#FFFDF8] pl-4 pr-2 py-1.5 shadow-[0_12px_28px_rgba(20,20,20,0.28)] flex items-center gap-3 text-[12.5px] font-semibold whitespace-nowrap"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#F5D867]" />
+              Editing {formatPrettyDateIST(activeDate)}
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveDate(routines.todayIST)}
+              className="rounded-full bg-[#F5B8DA] hover:bg-[#F5D867] text-[#141414] border-0 px-3 py-1 text-[11.5px] font-bold cursor-pointer transition-colors"
+            >
+              Back to today
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

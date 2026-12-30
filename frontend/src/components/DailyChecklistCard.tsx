@@ -22,6 +22,7 @@ const SPARK_OFFSETS = [
 ] as const;
 
 interface DailyChecklistCardProps {
+  activeDate?: string;
   allHabits: Habit[];
   todayCompletedIds: Set<string>;
   completionPct: number;
@@ -46,6 +47,7 @@ function getProgressMessage(pct: number, total: number): string {
 }
 
 export function DailyChecklistCard({
+  activeDate,
   allHabits,
   todayCompletedIds,
   completionPct,
@@ -68,7 +70,9 @@ export function DailyChecklistCard({
   const [sparkMap, setSparkMap] = useState<Record<string, number>>({});
 
   const today = getTodayIST();
-  const todayWd = getWeekdayForDate(today);
+  const targetDate = activeDate ?? today;
+  const isEditingPast = targetDate !== today;
+  const todayWd = getWeekdayForDate(targetDate);
   const allDone = todayTotal > 0 && todayCompleted === todayTotal;
   const ringRadius = 14;
   const ringCircumference = 2 * Math.PI * ringRadius;
@@ -104,7 +108,7 @@ export function DailyChecklistCard({
         });
       }, 600);
     }
-    onToggleHabit(habit.id, today);
+    onToggleHabit(habit.id, targetDate);
   };
 
   return (
@@ -172,8 +176,8 @@ export function DailyChecklistCard({
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-              <h2 className="font-serif-editorial m-0 text-[28px] sm:text-[31px] font-bold leading-[1.02] tracking-[-0.01em] text-[#2B1F25]">
-                Today’s little things
+              <h2 className="font-serif-editorial m-0 text-[28px] sm:text-[31px] font-bold leading-[1.15] tracking-[-0.01em] text-[#2B1F25]">
+                {isEditingPast ? `${formatPrettyDateIST(targetDate)} · habits` : 'Today’s little things'}
               </h2>
               <span className="rounded-[99px] bg-[#FBF2F7] border border-[#ECC3DA] px-2.5 py-[2px] text-[12px] font-semibold tracking-[0.015em] text-[#6F2B50] tabular-nums whitespace-nowrap">
                 {todayCompleted} of {todayTotal} · {completionPct}%

@@ -1,15 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { EveningTask } from '../types/routines';
-import {
-  formatRepeatLabel,
-  formatTime12h,
-  getCurrentMinutesIST,
-  timeToMinutes,
-} from '../utils/dateIST';
+import { formatPrettyDateIST, formatRepeatLabel, getTodayIST } from '../utils/dateIST';
 import { CuteSticker } from './CuteSticker';
 
 interface TonightCardProps {
+  activeDate?: string;
   tasks: EveningTask[];
   completedIds: Set<string>;
   stats: { total: number; completed: number; pending: number; upcoming: number };
@@ -22,6 +18,7 @@ interface TonightCardProps {
 }
 
 export function TonightCard({
+  activeDate,
   tasks,
   completedIds,
   stats,
@@ -34,7 +31,8 @@ export function TonightCard({
 }: TonightCardProps) {
   const [dragId, setDragId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
-  const nowMin = getCurrentMinutesIST();
+  const targetDate = activeDate ?? getTodayIST();
+  const isEditingPast = targetDate !== getTodayIST();
 
   return (
     <motion.section
@@ -45,7 +43,9 @@ export function TonightCard({
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <h2 className="m-0 text-[17px] font-semibold text-[#141414]">Tonight</h2>
+          <h2 className="m-0 text-[17px] font-semibold text-[#141414]">
+            {isEditingPast ? `${formatPrettyDateIST(targetDate)} night` : 'Tonight'}
+          </h2>
           <span className="font-pixel text-[12px] rounded-[99px] px-2 py-[1px] bg-white/60 text-[#141414] whitespace-nowrap border border-white/80">
             {stats.completed}/{stats.total}
           </span>
@@ -72,8 +72,12 @@ export function TonightCard({
       {stats.total > 0 && (
         <div className="text-[12px] text-[#3B2933]/80 -mt-1">
           {stats.pending === 0
-            ? 'All evening tasks done.'
-            : `${stats.upcoming} upcoming · ${stats.pending} left (IST)`}
+            ? isEditingPast
+              ? `All done for ${formatPrettyDateIST(targetDate)}.`
+              : 'All evening tasks done.'
+            : isEditingPast
+              ? `${stats.pending} left for ${formatPrettyDateIST(targetDate)}`
+              : `${stats.pending} left tonight`}
         </div>
       )}
 
@@ -84,7 +88,6 @@ export function TonightCard({
       ) : (
         tasks.map((task) => {
           const isDone = completedIds.has(task.id);
-          const isUpcoming = !isDone && timeToMinutes(task.scheduledTime) >= nowMin;
           const isDragOver = dragOverId === task.id && dragId !== task.id;
 
           return (
@@ -150,9 +153,9 @@ export function TonightCard({
                 </motion.span>
                 <span className="min-w-0 leading-[1.35]">
                   <span className={isDone ? 'line-through decoration-[#141414]/60' : ''}>
-                    {formatTime12h(task.scheduledTime)}: {task.title}
+                    {task.title}
                   </span>
-                  {isUpcoming && !task.reminderEnabled && (
+                  {!isDone && !task.reminderEnabled && (
                     <span className="block text-[11px] text-[#141414]/65">
                       reminder muted
                     </span>

@@ -28,7 +28,6 @@ export function TonightModal({
 }: TonightModalProps) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [scheduledTime, setScheduledTime] = useState('21:30');
   const [color, setColor] = useState<string>(TONIGHT_PILL_COLORS[0]);
   const [reminderEnabled, setReminderEnabled] = useState(true);
   const [isDaily, setIsDaily] = useState(true);
@@ -42,7 +41,6 @@ export function TonightModal({
     if (editingTask) {
       setTitle(editingTask.title);
       setDescription(editingTask.description ?? '');
-      setScheduledTime(editingTask.scheduledTime);
       setColor(editingTask.color);
       setReminderEnabled(editingTask.reminderEnabled);
       const daily =
@@ -53,7 +51,6 @@ export function TonightModal({
     } else {
       setTitle('');
       setDescription('');
-      setScheduledTime('21:00');
       setColor(TONIGHT_PILL_COLORS[0]);
       setReminderEnabled(true);
       setIsDaily(true);
@@ -85,7 +82,7 @@ export function TonightModal({
     onSave({
       title: title.trim(),
       description: description.trim() || undefined,
-      scheduledTime,
+      scheduledTime: editingTask?.scheduledTime ?? '21:00',
       color,
       reminderEnabled,
       repeatDays: isDaily ? ALL_DAYS : repeatDays,
@@ -123,8 +120,8 @@ export function TonightModal({
                 <h2 className="m-0 text-[20px] font-semibold">
                   {editingTask ? 'Edit evening task' : 'Add to Tonight'}
                 </h2>
-                <p className="font-hand text-[17px] m-0 text-[#8a2b63]">
-                  scheduled in IST (Asia/Kolkata)
+                <p className="font-hand text-[13px] m-0 text-[#8a2b63]">
+                  evening checklist
                 </p>
               </div>
               <button
@@ -154,39 +151,23 @@ export function TonightModal({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label htmlFor="tonight-time" className="block text-[13px] font-semibold">
-                  Scheduled time (IST)
-                </label>
-                <input
-                  id="tonight-time"
-                  type="time"
-                  required
-                  value={scheduledTime}
-                  onChange={(e) => setScheduledTime(e.target.value)}
-                  className="w-full rounded-[12px] border-2 border-[#141414]/25 bg-white px-3 py-2 text-[14px] focus:outline-none focus:border-[#8a2b63]"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <span className="block text-[13px] font-semibold">Card colour</span>
-                <div className="flex items-center gap-2 h-[40px]">
-                  {TONIGHT_PILL_COLORS.map((swatch) => (
-                    <button
-                      key={swatch}
-                      type="button"
-                      onClick={() => setColor(swatch)}
-                      aria-label={`Select colour ${swatch}`}
-                      aria-pressed={color === swatch}
-                      className="w-8 h-8 rounded-full border-2 transition-transform hover:scale-105"
-                      style={{
-                        backgroundColor: swatch,
-                        borderColor: color === swatch ? '#141414' : 'transparent',
-                      }}
-                    />
-                  ))}
-                </div>
+            <div className="space-y-1">
+              <span className="block text-[13px] font-semibold">Card colour</span>
+              <div className="flex items-center gap-2 h-[40px]">
+                {TONIGHT_PILL_COLORS.map((swatch) => (
+                  <button
+                    key={swatch}
+                    type="button"
+                    onClick={() => setColor(swatch)}
+                    aria-label={`Select colour ${swatch}`}
+                    aria-pressed={color === swatch}
+                    className="w-8 h-8 rounded-full border-2 transition-transform hover:scale-105"
+                    style={{
+                      backgroundColor: swatch,
+                      borderColor: color === swatch ? '#141414' : 'transparent',
+                    }}
+                  />
+                ))}
               </div>
             </div>
 
