@@ -6,6 +6,7 @@ import { EXPO_EASE } from './components/motion/MotionPrimitives';
 import { AmbientDecor } from './components/AmbientDecor';
 import { ConfettiBurst } from './components/ConfettiBurst';
 import { DailyChecklistCard } from './components/DailyChecklistCard';
+import { DailyLogCard } from './components/DailyLogCard';
 import { FocusStreaksRow } from './components/FocusStreaksRow';
 import { EditorialHome } from './components/editorial/EditorialHome';
 import { FullscreenMenu } from './components/editorial/FullscreenMenu';
@@ -23,8 +24,6 @@ import { StreakCard } from './components/StreakCard';
 import { StudyPage } from './components/study/StudyPage';
 import { StudyTimerCard } from './components/StudyTimerCard';
 import { ToastStack } from './components/ToastStack';
-import { TonightCard } from './components/TonightCard';
-import { TonightModal } from './components/TonightModal';
 import { VisionBoardPage } from './components/vision/VisionBoardPage';
 import { WaterTrackerCard } from './components/WaterTrackerCard';
 import { WeeklyLineChart } from './components/WeeklyLineChart';
@@ -40,9 +39,9 @@ import {
   WEEKLY_BASE_HOURS,
 } from './data/homeData';
 import { useFocusStreaks, type FocusStreakId } from './hooks/useFocusStreaks';
-import { useRoutines, type EveningTaskDraft, type HabitDraft } from './hooks/useRoutines';
+import { useRoutines, type HabitDraft } from './hooks/useRoutines';
 import { useStudyTimer, type StudySessionRecord } from './hooks/useStudyTimer';
-import type { EveningTask, Habit } from './types/routines';
+import type { Habit } from './types/routines';
 import { formatPrettyDateIST, formatTime12h, getTodayIST } from './utils/dateIST';
 
 const WATER_STORAGE_KEY = 'ananyas-room-water-v1';
@@ -148,7 +147,7 @@ function RoomShell() {
   );
 
   const handleEveningReminder = useCallback(
-    (task: EveningTask) => {
+    (task: { scheduledTime: string; title: string; color: string }) => {
       pushToast(
         `${formatTime12h(task.scheduledTime)} · ${task.title}`,
         'Tonight reminder (IST)',
@@ -226,8 +225,6 @@ function RoomShell() {
 
   const [habitModalOpen, setHabitModalOpen] = useState(false);
   const [editingHabit, setEditingHabit] = useState<Habit | null>(null);
-  const [tonightModalOpen, setTonightModalOpen] = useState(false);
-  const [editingTonight, setEditingTonight] = useState<EveningTask | null>(null);
 
   const handleStudyComplete = useCallback(
     (record: StudySessionRecord) => {
@@ -254,9 +251,6 @@ function RoomShell() {
   const weekHours = (WEEKLY_BASE_HOURS + studyTimer.todayStats.totalTodaySec / 3600).toFixed(1);
   const activeHabitStats = routines.getHabitStatsForDate(activeDate);
   const activeCompletedIds = activeHabitStats.completedIds;
-  const activeEveningTasks = routines.getEveningTasksForDate(activeDate);
-  const activeEveningCompletedIds = routines.getEveningCompletedIdsForDate(activeDate);
-  const activeEveningStats = routines.getEveningStatsForDate(activeDate);
 
   const studyCardProps = {
     mode: studyTimer.mode,
@@ -348,27 +342,6 @@ function RoomShell() {
     (id: string) => {
       routines.deleteHabit(id);
       pushToast('Habit removed', 'Past completion records preserved.', '#FBF5E6');
-    },
-    [pushToast, routines],
-  );
-
-  const handleSaveTonight = useCallback(
-    (draft: EveningTaskDraft) => {
-      if (editingTonight) {
-        routines.updateEveningTask(editingTonight.id, draft);
-        pushToast('Evening task updated', draft.title, draft.color);
-      } else {
-        routines.addEveningTask(draft);
-        pushToast('Added to Tonight', draft.title, draft.color);
-      }
-    },
-    [editingTonight, pushToast, routines],
-  );
-
-  const handleDeleteTonight = useCallback(
-    (id: string) => {
-      routines.deleteEveningTask(id);
-      pushToast('Evening task removed', undefined, '#FBF5E6');
     },
     [pushToast, routines],
   );
@@ -487,26 +460,7 @@ function RoomShell() {
                       onStickerClick={handleStickerClick}
                     />
                   }
-                  tonightCard={
-                    <TonightCard
-                      activeDate={activeDate}
-                      tasks={activeEveningTasks}
-                      completedIds={activeEveningCompletedIds}
-                      stats={activeEveningStats}
-                      onToggleComplete={(taskId) => routines.toggleEveningCompletion(taskId, activeDate)}
-                      onToggleReminder={routines.toggleEveningReminder}
-                      onAddClick={() => {
-                        setEditingTonight(null);
-                        setTonightModalOpen(true);
-                      }}
-                      onEditClick={(task) => {
-                        setEditingTonight(task);
-                        setTonightModalOpen(true);
-                      }}
-                      onReorder={routines.reorderEveningTasks}
-                      onStickerClick={handleStickerClick}
-                    />
-                  }
+                  tonightCard={<DailyLogCard activeDate={activeDate} />}
                 />
               </motion.div>
             ) : activeTab === 'Health & hygiene' ? (
@@ -558,14 +512,6 @@ function RoomShell() {
         onClose={() => setHabitModalOpen(false)}
         onSave={handleSaveHabit}
         onDelete={handleDeleteHabit}
-      />
-
-      <TonightModal
-        open={tonightModalOpen}
-        editingTask={editingTonight}
-        onClose={() => setTonightModalOpen(false)}
-        onSave={handleSaveTonight}
-        onDelete={handleDeleteTonight}
       />
 
       <MochiShopModal
